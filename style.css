@@ -1,0 +1,1448 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --black: #090909;
+    --black2: #101010;
+    --card: #171717;
+    --card2: #1d1d1d;
+
+    --border: #303030;
+    --border-light: #383838;
+
+    --white: #f5f5f5;
+    --gray: #999;
+    --gray2: #777;
+    --gray3: #555;
+
+    --blue: #2997ff;
+    --blue-bg: rgba(41, 151, 255, .10);
+    --blue-border: rgba(41, 151, 255, .30);
+
+    --red: #ff4d5e;
+    --red-bg: rgba(255, 77, 94, .10);
+    --red-border: rgba(255, 77, 94, .30);
+
+    --purple: #a970ff;
+    --purple-bg: rgba(169, 112, 255, .11);
+    --purple-border: rgba(169, 112, 255, .32);
+}
+
+html,
+body {
+    min-height: 100%;
+    background: var(--black);
+}
+
+body {
+    color: var(--white);
+
+    font-family:
+        Tahoma,
+        Arial,
+        sans-serif;
+
+    -webkit-tap-highlight-color: transparent;
+
+    font-size: 14px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+.app {
+    width: 100%;
+    max-width: 520px;
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding:
+        16px
+        16px
+        110px;
+
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            #303030 0,
+            #151515 30%,
+            #090909 72%
+        );
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.topbar {
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: #f0f0f0;
+    color: #080808;
+
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.brand-name {
+    font-size: 18px;
+    font-weight: 900;
+
+    letter-spacing: 3px;
+}
+
+.brand-label {
+    margin-top: 3px;
+
+    color: #666;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.user-mini {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #aaa;
+
+    font-size: 11px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #444;
+    border-radius: 50%;
+
+    background: #1b1b1b;
+
+    color: #eee;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   PAGES
+========================================================= */
+
+.page {
+    display: none;
+
+    animation: pageIn .22s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+.home-intro {
+    margin-bottom: 23px;
+}
+
+.eyebrow {
+    color: #777;
+    font-size: 11px;
+}
+
+.home-intro h1 {
+    margin-top: 8px;
+
+    font-size: 30px;
+    line-height: 1.5;
+    font-weight: 900;
+}
+
+.home-intro h1 span {
+    color: #8a8a8a;
+}
+
+.home-intro p {
+    max-width: 360px;
+
+    margin-top: 8px;
+
+    color: #777;
+
+    font-size: 12px;
+    line-height: 2;
+}
+
+
+/* =========================================================
+   BALANCE
+========================================================= */
+
+.balance-card {
+    padding: 21px;
+
+    border: 1px solid #383838;
+    border-radius: 23px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #222,
+            #121212
+        );
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.35);
+}
+
+.balance-header {
+    display: flex;
+    justify-content: space-between;
+
+    color: #888;
+
+    font-size: 11px;
+}
+
+.account-status {
+    color: #aaa;
+}
+
+.balance {
+    margin: 24px 0;
+
+    display: flex;
+    align-items: baseline;
+
+    gap: 7px;
+}
+
+.balance strong {
+    font-size: 33px;
+    letter-spacing: 1px;
+}
+
+.balance span {
+    color: #777;
+    font-size: 11px;
+}
+
+.balance-footer {
+    padding-top: 14px;
+
+    border-top: 1px solid #303030;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #777;
+
+    font-size: 10px;
+}
+
+.balance-footer strong {
+    color: #ddd;
+}
+
+
+/* =========================================================
+   QUICK ACTIONS
+========================================================= */
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 10px;
+}
+
+.quick-card {
+    min-height: 105px;
+
+    padding: 15px;
+
+    text-align: right;
+
+    border: 1px solid #303030;
+    border-radius: 19px;
+
+    background: #151515;
+
+    color: #eee;
+
+    transition: .18s;
+}
+
+.quick-icon {
+    width: 34px;
+    height: 34px;
+
+    margin-bottom: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #242424;
+
+    color: #ddd;
+
+    font-size: 17px;
+}
+
+.quick-card strong,
+.quick-card small {
+    display: block;
+}
+
+.quick-card strong {
+    font-size: 12px;
+}
+
+.quick-card small {
+    margin-top: 4px;
+
+    color: #666;
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   MAIN BANNER
+========================================================= */
+
+.main-banner {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    margin-top: 11px;
+    padding: 17px;
+
+    border: 1px solid #3a3a3a;
+    border-radius: 21px;
+
+    background: #1b1b1b;
+
+    color: white;
+
+    text-align: right;
+
+    transition: .18s;
+}
+
+.banner-icon {
+    width: 47px;
+    height: 47px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #ededed;
+    color: #111;
+
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.banner-text {
+    flex: 1;
+}
+
+.banner-text span,
+.banner-text strong,
+.banner-text small {
+    display: block;
+}
+
+.banner-text span {
+    color: #777;
+    font-size: 9px;
+}
+
+.banner-text strong {
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.banner-text small {
+    margin-top: 5px;
+
+    color: #888;
+
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.banner-arrow {
+    color: #777;
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 27px;
+    margin-bottom: 9px;
+}
+
+.section-title strong {
+    font-size: 14px;
+}
+
+.section-title button {
+    border: 0;
+    background: none;
+
+    color: #777;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   ACTIVITY
+========================================================= */
+
+.activity {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid #252525;
+}
+
+.activity-icon {
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: #202020;
+
+    color: #bbb;
+}
+
+.activity-info {
+    flex: 1;
+}
+
+.activity-info strong,
+.activity-info small {
+    display: block;
+}
+
+.activity-info strong {
+    font-size: 11px;
+}
+
+.activity-info small {
+    margin-top: 4px;
+
+    color: #666;
+
+    font-size: 9px;
+}
+
+.income {
+    color: #ccc;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   PAGE HEADING
+========================================================= */
+
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading > span {
+    color: #666;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.page-heading h1 {
+    margin-top: 8px;
+
+    font-size: 28px;
+}
+
+.page-heading p {
+    margin-top: 8px;
+
+    color: #777;
+
+    font-size: 11px;
+    line-height: 2;
+}
+
+
+/* =========================================================
+   CAMPAIGNS
+========================================================= */
+
+.campaign {
+    padding: 18px;
+
+    margin-bottom: 12px;
+
+    border: 1px solid #303030;
+    border-radius: 21px;
+
+    background: #151515;
+}
+
+.campaign-top {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+}
+
+.channel-avatar {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: #e8e8e8;
+    color: #111;
+
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.campaign-name {
+    flex: 1;
+}
+
+.campaign-name strong,
+.campaign-name small {
+    display: block;
+}
+
+.campaign-name strong {
+    font-size: 13px;
+}
+
+.campaign-name small {
+    margin-top: 4px;
+
+    color: #666;
+
+    font-size: 9px;
+}
+
+.available {
+    padding: 5px 8px;
+
+    border: 1px solid #3a3a3a;
+    border-radius: 20px;
+
+    color: #aaa;
+
+    font-size: 8px;
+}
+
+.campaign-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 17px;
+    padding-top: 15px;
+
+    border-top: 1px solid #292929;
+}
+
+.campaign-info small,
+.campaign-info strong {
+    display: block;
+}
+
+.campaign-info small {
+    color: #666;
+    font-size: 9px;
+}
+
+.campaign-info strong {
+    margin-top: 5px;
+
+    color: #ddd;
+
+    font-size: 11px;
+}
+
+.primary-button {
+    width: 100%;
+
+    margin-top: 17px;
+    padding: 13px;
+
+    border: 0;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #eeeeee,
+        #cfcfcf
+    );
+
+    color: #111;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    transition: .18s;
+}
+
+.primary-button:disabled {
+    background: #292929;
+    color: #777;
+}
+
+
+/* =========================================================
+   LINKS
+========================================================= */
+
+.empty-state {
+    padding: 35px 20px;
+
+    text-align: center;
+
+    border: 1px dashed #353535;
+    border-radius: 22px;
+
+    background: #111;
+}
+
+.empty-state > div {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.empty-state strong {
+    display: block;
+    font-size: 14px;
+}
+
+.empty-state p {
+    margin: 8px auto 17px;
+
+    max-width: 280px;
+
+    color: #666;
+
+    font-size: 10px;
+    line-height: 2;
+}
+
+.empty-state button {
+    padding: 11px 18px;
+
+    border: 0;
+    border-radius: 12px;
+
+    background: #eee;
+    color: #111;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.link-card {
+    padding: 16px;
+
+    margin-bottom: 10px;
+
+    border: 1px solid #303030;
+    border-radius: 19px;
+
+    background: #151515;
+}
+
+.link-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.link-card-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #222;
+
+    color: #ddd;
+}
+
+.link-card-info {
+    flex: 1;
+}
+
+.link-card-info strong,
+.link-card-info small {
+    display: block;
+}
+
+.link-card-info strong {
+    font-size: 12px;
+}
+
+.link-card-info small {
+    margin-top: 4px;
+
+    color: #666;
+
+    font-size: 9px;
+}
+
+.link-value {
+    margin-top: 13px;
+    padding: 10px;
+
+    direction: ltr;
+    text-align: left;
+
+    border-radius: 10px;
+
+    background: #0c0c0c;
+
+    color: #999;
+
+    font-family: monospace;
+    font-size: 10px;
+
+    overflow: hidden;
+}
+
+.copy-link {
+    width: 100%;
+
+    margin-top: 9px;
+    padding: 10px;
+
+    border: 1px solid #3a3a3a;
+    border-radius: 11px;
+
+    background: #1b1b1b;
+    color: #ddd;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   WALLET
+========================================================= */
+
+.wallet-card {
+    padding: 23px;
+
+    border: 1px solid #383838;
+    border-radius: 23px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #222,
+            #121212
+        );
+}
+
+.wallet-card small {
+    color: #777;
+    font-size: 10px;
+}
+
+.wallet-balance {
+    display: flex;
+    align-items: baseline;
+
+    gap: 7px;
+
+    margin: 20px 0;
+}
+
+.wallet-balance strong {
+    font-size: 32px;
+}
+
+.wallet-balance span {
+    color: #777;
+    font-size: 10px;
+}
+
+.wallet-card button {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 0;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #eeeeee,
+        #cfcfcf
+    );
+
+    color: #111;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   ACCEPTED INCOME BOX
+========================================================= */
+
+.wallet-accepted-box {
+    margin-top: 14px;
+
+    border: 1px solid #303030;
+    border-radius: 20px;
+
+    background: #131313;
+
+    overflow: hidden;
+}
+
+.wallet-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 17px;
+
+    border-bottom: 1px solid #292929;
+}
+
+.wallet-box-header strong,
+.wallet-box-header small {
+    display: block;
+}
+
+.wallet-box-header strong {
+    font-size: 13px;
+}
+
+.wallet-box-header small {
+    margin-top: 5px;
+
+    color: #666;
+
+    font-size: 9px;
+}
+
+.accepted-total {
+    text-align: left;
+}
+
+.accepted-total span:first-child {
+    color: #ddd;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.accepted-total span:last-child {
+    color: #666;
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   WALLET TRANSACTIONS
+========================================================= */
+
+.wallet-transaction {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin: 10px;
+    padding: 13px;
+
+    border-radius: 15px;
+
+    border: 1px solid;
+}
+
+.transaction-reason {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.transaction-icon {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.transaction-reason strong,
+.transaction-reason small {
+    display: block;
+}
+
+.transaction-reason strong {
+    font-size: 11px;
+}
+
+.transaction-reason small {
+    margin-top: 4px;
+
+    font-size: 8px;
+}
+
+.transaction-amount {
+    white-space: nowrap;
+
+    font-size: 10px;
+}
+
+
+/* ================= JOIN BLUE ================= */
+
+.wallet-transaction.join {
+    background: var(--blue-bg);
+    border-color: var(--blue-border);
+}
+
+.wallet-transaction.join .transaction-icon {
+    background: rgba(41,151,255,.18);
+    color: var(--blue);
+}
+
+.wallet-transaction.join .transaction-reason small {
+    color: rgba(41,151,255,.65);
+}
+
+.wallet-transaction.join .transaction-amount {
+    color: var(--blue);
+}
+
+
+/* ================= LEAVE RED ================= */
+
+.wallet-transaction.leave {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+}
+
+.wallet-transaction.leave .transaction-icon {
+    background: rgba(255,77,94,.18);
+    color: var(--red);
+}
+
+.wallet-transaction.leave .transaction-reason small {
+    color: rgba(255,77,94,.65);
+}
+
+.wallet-transaction.leave .transaction-amount {
+    color: var(--red);
+}
+
+
+/* ================= WITHDRAW PURPLE ================= */
+
+.wallet-transaction.withdraw {
+    background: var(--purple-bg);
+    border-color: var(--purple-border);
+}
+
+.wallet-transaction.withdraw .transaction-icon {
+    background: rgba(169,112,255,.18);
+    color: var(--purple);
+}
+
+.wallet-transaction.withdraw .transaction-reason small {
+    color: rgba(169,112,255,.65);
+}
+
+.wallet-transaction.withdraw .transaction-amount {
+    color: var(--purple);
+}
+
+
+/* =========================================================
+   TRANSACTION LIST
+========================================================= */
+
+.transaction {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid #272727;
+}
+
+.transaction-icon {
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: #202020;
+
+    color: #ccc;
+}
+
+.transaction > div:nth-child(2) {
+    flex: 1;
+}
+
+.transaction strong,
+.transaction small {
+    display: block;
+}
+
+.transaction strong {
+    font-size: 11px;
+}
+
+.transaction small {
+    margin-top: 4px;
+
+    color: #666;
+
+    font-size: 9px;
+}
+
+.transaction > strong:last-child {
+    color: #ccc;
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile-header {
+    padding: 15px 0 27px;
+
+    text-align: center;
+}
+
+.profile-big-avatar {
+    width: 86px;
+    height: 86px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #484848;
+    border-radius: 50%;
+
+    background: #1b1b1b;
+
+    font-size: 31px;
+    font-weight: 900;
+}
+
+.profile-header h1 {
+    margin-top: 14px;
+    font-size: 20px;
+}
+
+.profile-header p {
+    margin-top: 5px;
+
+    color: #666;
+
+    font-size: 10px;
+}
+
+.profile-box {
+    border: 1px solid #303030;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    background: #131313;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 17px;
+
+    border-bottom: 1px solid #252525;
+}
+
+.profile-row:last-child {
+    border-bottom: 0;
+}
+
+.profile-row span {
+    color: #777;
+    font-size: 10px;
+}
+
+.profile-row strong {
+    color: #ddd;
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   PROFILE CONTACT BOXES
+========================================================= */
+
+.profile-contact-box {
+    width: 100%;
+
+    min-height: 67px;
+
+    margin-top: 11px;
+    padding: 11px 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    border: 1px solid #303030;
+    border-radius: 18px;
+
+    background: #151515;
+}
+
+.contact-info {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.contact-icon {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #222;
+
+    font-size: 17px;
+}
+
+.contact-info strong,
+.contact-info small {
+    display: block;
+}
+
+.contact-info strong {
+    font-size: 11px;
+}
+
+.contact-info small {
+    margin-top: 4px;
+
+    color: #666;
+
+    font-size: 9px;
+
+    direction: ltr;
+    text-align: right;
+}
+
+.contact-button {
+    flex-shrink: 0;
+
+    min-width: 76px;
+
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid #454545;
+    border-radius: 11px;
+
+    background: linear-gradient(
+        135deg,
+        #292929,
+        #1b1b1b
+    );
+
+    color: #eee;
+
+    font-size: 9px;
+    font-weight: bold;
+
+    transition: .18s;
+}
+
+.contact-button:active {
+    transform: scale(.95);
+}
+
+
+/* =========================================================
+   DANGER
+========================================================= */
+
+.danger-button {
+    width: 100%;
+
+    margin-top: 15px;
+    padding: 13px;
+
+    border: 1px solid #383838;
+    border-radius: 13px;
+
+    background: transparent;
+    color: #888;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   BOTTOM NAV
+========================================================= */
+
+.bottom-nav {
+    position: fixed;
+
+    z-index: 100;
+
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    width: min(520px, 100%);
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+
+    padding:
+        9px
+        8px
+        calc(9px + env(safe-area-inset-bottom));
+
+    border-top: 1px solid #303030;
+
+    background: rgba(10,10,10,.96);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-item {
+    border: 0;
+    background: transparent;
+
+    color: #666;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 4px;
+
+    font-size: 9px;
+}
+
+.nav-item span {
+    font-size: 18px;
+    line-height: 20px;
+}
+
+.nav-item.active {
+    color: #eee;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 370px) {
+
+    .app {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .home-intro h1 {
+        font-size: 27px;
+    }
+
+    .balance strong {
+        font-size: 28px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .wallet-transaction {
+        padding: 11px;
+    }
+
+    .transaction-reason small {
+        font-size: 7px;
+    }
+
+    .transaction-amount {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================================
+   SAFE AREA
+========================================================= */
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+
+    .app {
+        padding-bottom:
+            calc(
+                110px +
+                env(safe-area-inset-bottom)
+            );
+    }
+
+}

@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <title>JAGUAR</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ================================================= -->
+    <!-- HEADER -->
+    <!-- ================================================= -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                J
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    JAGUAR
+                </div>
+
+                <div class="brand-label">
+                    AD NETWORK
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="user-mini">
+
+            <div id="username">
+                کاربر
+            </div>
+
+            <div
+                class="avatar"
+                id="avatar"
+            >
+                J
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================================================= -->
+    <!-- HOME -->
+    <!-- ================================================= -->
+
+    <section
+        class="page active"
+        id="homePage"
+    >
+
+        <div class="home-intro">
+
+            <span class="eyebrow">
+                داشبورد
+            </span>
+
+            <h1>
+                درآمدت را
+                <span>
+                    افزایش بده.
+                </span>
+            </h1>
+
+            <p>
+                از طریق تبلیغات تلگرامی درآمد کسب کن
+                و موجودی خود را افزایش بده.
+            </p>
+
+        </div>
+
+
+        <!-- BALANCE -->
+
+        <div class="balance-card">
+
+            <div class="balance-header">
+
+                <span>
+                    موجودی حساب
+                </span>
+
+                <span class="account-status">
+                    ● فعال
+                </span>
+
+            </div>
+
+
+            <div class="balance">
+
+                <strong id="balance">
+                    ۰
+                </strong>
+
+                <span>
+                    تومان
+                </span>
+
+            </div>
+
+
+            <div class="balance-footer">
+
+                <span>
+                    درآمد امروز
+                </span>
+
+                <strong id="todayIncome">
+                    +۰ تومان
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="quick-actions">
+
+            <button
+                class="quick-card"
+                type="button"
+                onclick="openPage('adsPage')"
+            >
+
+                <div class="quick-icon">
+                    ↗
+                </div>
+
+                <strong>
+                    تبلیغات
+                </strong>
+
+                <small>
+                    کسب درآمد
+                </small>
+
+            </button>
+
+
+            <button
+                class="quick-card"
+                type="button"
+                onclick="openPage('walletPage')"
+            >
+
+                <div class="quick-icon">
+                    ◈
+                </div>
+
+                <strong>
+                    کیف پول
+                </strong>
+
+                <small>
+                    مدیریت موجودی
+                </small>
+
+            </button>
+
+        </div>
+
+
+        <!-- BANNER -->
+
+        <button
+            class="main-banner"
+            type="button"
+            onclick="openPage('adsPage')"
+        >
+
+            <div class="banner-icon">
+                ↗
+            </div>
+
+            <div class="banner-text">
+
+                <span>
+                    فرصت جدید
+                </span>
+
+                <strong>
+                    تبلیغات فعال
+                </strong>
+
+                <small>
+                    تبلیغات موجود را ببین و لینک اختصاصی بگیر.
+                </small>
+
+            </div>
+
+            <div class="banner-arrow">
+                ←
+            </div>
+
+        </button>
+
+
+        <!-- RECENT -->
+
+        <div class="section-title">
+
+            <strong>
+                فعالیت‌های اخیر
+            </strong>
+
+            <button
+                type="button"
+                onclick="openPage('walletPage')"
+            >
+                مشاهده همه
+            </button>
+
+        </div>
+
+
+        <div
+            class="activity-list"
+            id="activityList"
+        >
+
+            <div class="activity">
+
+                <div class="activity-icon">
+                    ✓
+                </div>
+
+                <div class="activity-info">
+
+                    <strong>
+                        درآمد تبلیغات
+                    </strong>
+
+                    <small>
+                        هنوز فعالیتی ثبت نشده
+                    </small>
+
+                </div>
+
+                <strong class="income">
+                    +۰
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- ADS -->
+    <!-- ================================================= -->
+
+    <section
+        class="page"
+        id="adsPage"
+    >
+
+        <div class="page-heading">
+
+            <span>
+                JAGUAR / ADS
+            </span>
+
+            <h1>
+                تبلیغات
+            </h1>
+
+            <p>
+                یک تبلیغ را انتخاب کن و لینک اختصاصی خودت را دریافت کن.
+            </p>
+
+        </div>
+
+
+        <!-- CAMPAIGN 1 -->
+
+        <article class="campaign">
+
+            <div class="campaign-top">
+
+                <div class="channel-avatar">
+                    J
+                </div>
+
+                <div class="campaign-name">
+
+                    <strong>
+                        Jaguar Channel
+                    </strong>
+
+                    <small>
+                        تبلیغات کانال
+                    </small>
+
+                </div>
+
+                <span class="available">
+                    فعال
+                </span>
+
+            </div>
+
+
+            <div class="campaign-info">
+
+                <div>
+
+                    <small>
+                        درآمد هر Join
+                    </small>
+
+                    <strong>
+                        <span class="join-reward">
+                            ۱,۵۰۰
+                        </span>
+                        تومان
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        کسر هر Leave
+                    </small>
+
+                    <strong>
+                        <span class="leave-reward">
+                            ۵۰۰
+                        </span>
+                        تومان
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="primary-button"
+                type="button"
+                onclick="getInviteLink('jaguar_1','Jaguar Channel',1500,this)"
+            >
+                دریافت لینک اختصاصی
+            </button>
+
+        </article>
+
+
+        <!-- CAMPAIGN 2 -->
+
+        <article class="campaign">
+
+            <div class="campaign-top">
+
+                <div class="channel-avatar">
+                    J
+                </div>
+
+                <div class="campaign-name">
+
+                    <strong>
+                        Jaguar News
+                    </strong>
+
+                    <small>
+                        تبلیغات گسترده
+                    </small>
+
+                </div>
+
+                <span class="available">
+                    فعال
+                </span>
+
+            </div>
+
+
+            <div class="campaign-info">
+
+                <div>
+
+                    <small>
+                        درآمد هر Join
+                    </small>
+
+                    <strong>
+                        <span class="join-reward">
+                            ۱,۵۰۰
+                        </span>
+                        تومان
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        کسر هر Leave
+                    </small>
+
+                    <strong>
+                        <span class="leave-reward">
+                            ۵۰۰
+                        </span>
+                        تومان
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="primary-button"
+                type="button"
+                onclick="getInviteLink('jaguar_2','Jaguar News',1500,this)"
+            >
+                دریافت لینک اختصاصی
+            </button>
+
+        </article>
+
+
+        <!-- CAMPAIGN 3 -->
+
+        <article class="campaign">
+
+            <div class="campaign-top">
+
+                <div class="channel-avatar">
+                    J
+                </div>
+
+                <div class="campaign-name">
+
+                    <strong>
+                        Jaguar Media
+                    </strong>
+
+                    <small>
+                        تبلیغات کانال
+                    </small>
+
+                </div>
+
+                <span class="available">
+                    فعال
+                </span>
+
+            </div>
+
+
+            <div class="campaign-info">
+
+                <div>
+
+                    <small>
+                        درآمد هر Join
+                    </small>
+
+                    <strong>
+                        <span class="join-reward">
+                            ۱,۵۰۰
+                        </span>
+                        تومان
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        کسر هر Leave
+                    </small>
+
+                    <strong>
+                        <span class="leave-reward">
+                            ۵۰۰
+                        </span>
+                        تومان
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="primary-button"
+                type="button"
+                onclick="getInviteLink('jaguar_3','Jaguar Media',1500,this)"
+            >
+                دریافت لینک اختصاصی
+            </button>
+
+        </article>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- LINKS -->
+    <!-- ================================================= -->
+
+    <section
+        class="page"
+        id="linksPage"
+    >
+
+        <div class="page-heading">
+
+            <span>
+                JAGUAR / LINKS
+            </span>
+
+            <h1>
+                لینک‌های من
+            </h1>
+
+            <p>
+                لینک‌های اختصاصی که برای کانال‌ها دریافت کرده‌ای.
+            </p>
+
+        </div>
+
+
+        <div id="linksContainer">
+
+            <div class="empty-state">
+
+                <div>
+                    🔗
+                </div>
+
+                <strong>
+                    هنوز لینکی نداری
+                </strong>
+
+                <p>
+                    از بخش تبلیغات برای کانال موردنظر
+                    لینک اختصاصی دریافت کن.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="openPage('adsPage')"
+                >
+                    مشاهده تبلیغات
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- WALLET -->
+    <!-- ================================================= -->
+
+    <section
+        class="page"
+        id="walletPage"
+    >
+
+        <div class="page-heading">
+
+            <span>
+                JAGUAR / WALLET
+            </span>
+
+            <h1>
+                کیف پول
+            </h1>
+
+            <p>
+                موجودی و درآمدهای پذیرفته‌شده خود را مدیریت کن.
+            </p>
+
+        </div>
+
+
+        <!-- WALLET -->
+
+        <div class="wallet-card">
+
+            <small>
+                موجودی قابل برداشت
+            </small>
+
+
+            <div class="wallet-balance">
+
+                <strong id="walletBalance">
+                    ۰
+                </strong>
+
+                <span>
+                    تومان
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                onclick="withdraw()"
+            >
+                درخواست برداشت
+            </button>
+
+        </div>
+
+
+        <!-- ACCEPTED INCOME -->
+
+        <div class="wallet-accepted-box">
+
+            <div class="wallet-box-header">
+
+                <div>
+
+                    <strong>
+                        درآمد پذیرفته‌شده
+                    </strong>
+
+                    <small>
+                        فعالیت‌های تبلیغاتی شما
+                    </small>
+
+                </div>
+
+
+                <div class="accepted-total">
+
+                    <span id="acceptedIncome">
+                        +۰
+                    </span>
+
+                    <span>
+                        تومان
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- JOIN -->
+
+            <div
+                class="wallet-transaction join"
+                style="
+                    background: rgba(41,151,255,.12);
+                    border: 1px solid rgba(41,151,255,.40);
+                "
+            >
+
+                <div class="transaction-reason">
+
+                    <div
+                        class="transaction-icon"
+                        style="
+                            background: rgba(41,151,255,.20);
+                            color:#2997ff;
+                        "
+                    >
+                        +
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            جذب ممبر
+                        </strong>
+
+                        <small>
+                            عضویت موفق در تبلیغ Jaguar
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <strong
+                    class="transaction-amount"
+                    style="color:#2997ff;"
+                >
+                    +۱,۵۰۰ تومان
+                </strong>
+
+            </div>
+
+
+            <!-- LEAVE -->
+
+            <div
+                class="wallet-transaction leave"
+                style="
+                    background: rgba(255,77,94,.12);
+                    border: 1px solid rgba(255,77,94,.40);
+                "
+            >
+
+                <div class="transaction-reason">
+
+                    <div
+                        class="transaction-icon"
+                        style="
+                            background: rgba(255,77,94,.20);
+                            color:#ff4d5e;
+                        "
+                    >
+                        −
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            خروج ممبر
+                        </strong>
+
+                        <small>
+                            خروج از کانال تبلیغاتی
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <strong
+                    class="transaction-amount"
+                    style="color:#ff4d5e;"
+                >
+                    −۵۰۰ تومان
+                </strong>
+
+            </div>
+
+
+            <!-- WITHDRAW PURPLE -->
+
+            <div
+                class="wallet-transaction withdraw"
+                style="
+                    background:rgba(169,112,255,.16) !important;
+                    border:1px solid rgba(169,112,255,.50) !important;
+                "
+            >
+
+                <div class="transaction-reason">
+
+                    <div
+                        class="transaction-icon"
+                        style="
+                            background:rgba(169,112,255,.25) !important;
+                            color:#b477ff !important;
+                        "
+                    >
+                        ↑
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            برداشت از کیف پول
+                        </strong>
+
+                        <small
+                            style="color:#b477ff !important;"
+                        >
+                            مبلغ برداشت شده از موجودی
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <strong
+                    class="transaction-amount"
+                    style="color:#b477ff !important;"
+                >
+                    −۵۰,۰۰۰ تومان
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- TRANSACTIONS -->
+
+        <div class="section-title">
+
+            <strong>
+                تراکنش‌های اخیر
+            </strong>
+
+        </div>
+
+
+        <div
+            class="transaction-list"
+            id="transactionList"
+        >
+
+            <div class="transaction">
+
+                <div class="transaction-icon">
+                    +
+                </div>
+
+                <div>
+
+                    <strong>
+                        درآمد تبلیغات
+                    </strong>
+
+                    <small>
+                        هنوز تراکنشی ثبت نشده
+                    </small>
+
+                </div>
+
+                <strong>
+                    +۰
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- PROFILE -->
+    <!-- ================================================= -->
+
+    <section
+        class="page"
+        id="profilePage"
+    >
+
+        <div class="profile-header">
+
+            <div
+                class="profile-big-avatar"
+                id="profileAvatar"
+            >
+                J
+            </div>
+
+
+            <h1 id="profileName">
+                کاربر
+            </h1>
+
+
+            <p id="profileUsername">
+                حساب تلگرام
+            </p>
+
+        </div>
+
+
+        <!-- PROFILE INFO -->
+
+        <div class="profile-box">
+
+            <div class="profile-row">
+
+                <span>
+                    شناسه تلگرام
+                </span>
+
+                <strong id="telegramId">
+                    ---
+                </strong>
+
+            </div>
+
+
+            <div class="profile-row">
+
+                <span>
+                    تبلیغات شرکت کرده
+                </span>
+
+                <strong id="campaignCount">
+                    ۰
+                </strong>
+
+            </div>
+
+
+            <div class="profile-row">
+
+                <span>
+                    ممبر جذب شده
+                </span>
+
+                <strong id="memberCount">
+                    ۰
+                </strong>
+
+            </div>
+
+
+            <div class="profile-row">
+
+                <span>
+                    لینک‌های اختصاصی
+                </span>
+
+                <strong id="linkCount">
+                    ۰
+                </strong>
+
+            </div>
+
+
+            <div class="profile-row">
+
+                <span>
+                    وضعیت حساب
+                </span>
+
+                <strong>
+                    فعال
+                </strong>
+
+            </div>
+
+
+            <div class="profile-row">
+
+                <span>
+                    شبکه
+                </span>
+
+                <strong>
+                    JAGUAR
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- CHANNEL -->
+        <!-- ================================================= -->
+
+        <div class="profile-contact-box">
+
+            <div class="contact-info">
+
+                <div class="contact-icon">
+                    📢
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        کانال مجموعه
+                    </strong>
+
+                    <small>
+                        @Jaguarroom
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="contact-button"
+                onclick="openTelegramLink('https://t.me/Jaguarroom')"
+            >
+
+                <span>
+                    ورود
+                </span>
+
+                <span>
+                    ↗
+                </span>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- SUPPORT -->
+        <!-- ================================================= -->
+
+        <div class="profile-contact-box">
+
+            <div class="contact-info">
+
+                <div class="contact-icon">
+                    💬
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        پشتیبانی
+                    </strong>
+
+                    <small>
+                        @Jaguarsopportsbot
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="contact-button"
+                onclick="openTelegramLink('https://t.me/Jaguarsopportsbot')"
+            >
+
+                <span>
+                    ارتباط
+                </span>
+
+                <span>
+                    ↗
+                </span>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- MINI APP -->
+        <!-- ================================================= -->
+
+        <div class="profile-contact-box">
+
+            <div class="contact-info">
+
+                <div class="contact-icon">
+                    📱
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Mini App
+                    </strong>
+
+                    <small>
+                        Jaguarroom
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="contact-button"
+                onclick="openTelegramLink('https://t.me/Jaguarcoolbot/Jaguarroom')"
+            >
+
+                <span>
+                    Open
+                </span>
+
+                <span>
+                    ↗
+                </span>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- EXIT -->
+
+        <button
+            class="danger-button"
+            type="button"
+            onclick="closeApp()"
+        >
+            خروج از Mini App
+        </button>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- BOTTOM NAV -->
+    <!-- ================================================= -->
+
+    <nav class="bottom-nav">
+
+        <button
+            class="nav-item active"
+            data-page="homePage"
+            type="button"
+            onclick="openPage('homePage')"
+        >
+
+            <span>
+                ⌂
+            </span>
+
+            خانه
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-page="adsPage"
+            type="button"
+            onclick="openPage('adsPage')"
+        >
+
+            <span>
+                ↗
+            </span>
+
+            تبلیغات
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-page="linksPage"
+            type="button"
+            onclick="openPage('linksPage')"
+        >
+
+            <span>
+                ⌁
+            </span>
+
+            لینک‌ها
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-page="walletPage"
+            type="button"
+            onclick="openPage('walletPage')"
+        >
+
+            <span>
+                ◈
+            </span>
+
+            کیف پول
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-page="profilePage"
+            type="button"
+            onclick="openPage('profilePage')"
+        >
+
+            <span>
+                ○
+            </span>
+
+            پروفایل
+
+        </button>
+
+    </nav>
+
+</div>
+
+
+<script src="./app.js"></script>
+
+</body>
+
+</html>
