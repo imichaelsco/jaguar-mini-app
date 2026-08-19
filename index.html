@@ -1,2344 +1,1588 @@
-:root {
-    --black: #080808;
-    --black-2: #111111;
-    --black-3: #181818;
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
 
-    --gray-1: #222222;
-    --gray-2: #2c2c2c;
-    --gray-3: #444444;
-    --gray-4: #777777;
-    --gray-5: #b7b7b7;
+<head>
+    <meta charset="UTF-8">
 
-    --white: #ffffff;
-    --white-2: #eeeeee;
-    --white-3: #d5d5d5;
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
 
-    --blue: #287cff;
-    --red: #ef4444;
-    --purple: #a855f7;
-    --green: #22c55e;
+    <title>JG</title>
 
-    --border: #303030;
+    <link rel="stylesheet" href="style.css">
 
-    --radius: 16px;
-    --radius-small: 11px;
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
 
-    --transition: .22s ease;
-}
+<body>
 
+<div class="app">
 
-/* =========================================================
-   RESET
-   ========================================================= */
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-}
+    <header class="jg-home-header">
 
-html {
-    scroll-behavior: smooth;
-}
+        <div class="jg-user-box">
 
-body {
-    min-height: 100vh;
-    overflow-x: hidden;
+            <div class="jg-user-avatar" id="avatar">
+                ک
+            </div>
 
-    background: var(--black);
-    color: var(--white);
+            <div class="jg-user-text">
 
-    font-family:
-        Tahoma,
-        Arial,
-        sans-serif;
+                <span>
+                    خوش آمدید
+                </span>
 
-    font-size: 15px;
-    line-height: 1.75;
-}
+                <strong id="username">
+                    کاربر
+                </strong>
 
-button,
-input {
-    font-family: inherit;
-}
+            </div>
 
-button {
-    border: 0;
-    cursor: pointer;
-}
+        </div>
 
-button:disabled {
-    cursor: not-allowed;
-}
 
+        <button
+            class="jg-wallet-box"
+            onclick="openPage('walletPage')"
+        >
 
-/* =========================================================
-   APP
-   ========================================================= */
+            <span>
+                موجودی کیف پول
+            </span>
 
-.app {
-    width: 100%;
-    max-width: 560px;
-    min-height: 100vh;
+            <strong>
+                <span id="topWalletBalance">0</span>
+                تومان
+            </strong>
 
-    margin: 0 auto;
+        </button>
 
-    padding-bottom: 100px;
+    </header>
 
-    background: var(--black);
 
-    position: relative;
-}
+    <!-- =====================================================
+         HOME
+         ===================================================== -->
 
+    <main
+        id="homePage"
+        class="page active jg-home-page"
+    >
 
-/* =========================================================
-   HEADER
-   ========================================================= */
+        <section class="jg-brand">
 
-.jg-home-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+            <div class="jg-brand-logo">
+                JG
+            </div>
 
-    gap: 12px;
+            <h1>
+                JG
+            </h1>
 
-    padding: 18px 16px 10px;
-}
+            <p>
+                مدیریت تبلیغات، کانال‌ها و درآمد تلگرامی
+            </p>
 
-.jg-wallet-box {
-    display: flex;
-    flex-direction: column;
+            <div class="jg-benefits">
 
-    gap: 2px;
+                <span>
+                    امن
+                </span>
 
-    padding: 10px 13px;
+                <i>•</i>
 
-    background: var(--black-2);
-    color: var(--white);
+                <span>
+                    سریع
+                </span>
 
-    border: 1px solid var(--border);
-    border-radius: 14px;
+                <i>•</i>
 
-    text-align: right;
-}
+                <span>
+                    شفاف
+                </span>
 
-.jg-wallet-box span {
-    color: var(--gray-5);
-    font-size: 11px;
-}
+            </div>
 
-.jg-wallet-box strong {
-    font-size: 14px;
-}
+        </section>
 
-.jg-user-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
 
-.jg-user-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
+        <!-- Main advertising card -->
 
-.jg-user-text span {
-    color: var(--gray-5);
-    font-size: 11px;
-}
+        <button
+            class="jg-main-ad-card"
+            onclick="openPage('adsPage')"
+        >
 
-.jg-user-text strong {
-    font-size: 15px;
-}
+            <div class="jg-ad-glow"></div>
 
-.jg-user-avatar {
-    width: 43px;
-    height: 43px;
+            <div class="jg-ad-icon">
+                📢
+            </div>
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+            <div class="jg-ad-content">
 
-    background: var(--white);
-    color: var(--black);
+                <div class="jg-ad-title">
 
-    border-radius: 11px;
+                    <strong>
+                        تبلیغات
+                    </strong>
 
-    font-size: 17px;
-    font-weight: 900;
-}
+                    <span>
+                        JG ADS
+                    </span>
 
+                </div>
 
-/* =========================================================
-   PAGES
-   ========================================================= */
+                <p>
+                    تبلیغ رزرو کنید یا در تبلیغات کانال‌ها شرکت کنید و درآمد کسب کنید.
+                </p>
 
-.page {
-    display: none;
+            </div>
 
-    padding: 12px 16px 35px;
+            <div class="jg-ad-arrow">
+                ←
+            </div>
 
-    animation: pageIn .25s ease;
-}
+        </button>
 
-.page.active {
-    display: block;
-}
 
-.hidden {
-    display: none !important;
-}
+        <!-- Quick access -->
 
-@keyframes pageIn {
+        <div class="jg-section-title">
 
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
+            <span>
+                QUICK ACCESS
+            </span>
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+            <strong>
+                دسترسی سریع
+            </strong>
 
-}
+        </div>
 
 
-/* =========================================================
-   HOME
-   ========================================================= */
+        <div class="jg-stats">
 
-.jg-home-page {
-    padding-top: 8px;
-}
+            <button
+                class="jg-stat-card"
+                onclick="openPage('adsPage')"
+            >
 
-.jg-brand {
-    text-align: center;
+                <div class="jg-stat-icon">
+                    📢
+                </div>
 
-    padding: 20px 0 25px;
-}
+                <strong>
+                    تبلیغات
+                </strong>
 
-.jg-brand-logo {
-    width: 62px;
-    height: 62px;
+                <span>
+                    مدیریت تبلیغات
+                </span>
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+            </button>
 
-    margin: 0 auto 13px;
 
-    background: var(--white);
-    color: var(--black);
+            <button
+                class="jg-stat-card"
+                onclick="openPage('walletPage')"
+            >
 
-    border-radius: 13px;
+                <div class="jg-stat-icon">
+                    💳
+                </div>
 
-    font-size: 21px;
-    font-weight: 900;
-}
+                <strong>
+                    کیف پول
+                </strong>
 
-.jg-brand h1 {
-    font-size: 32px;
-    letter-spacing: 5px;
+                <span>
+                    موجودی و تراکنش
+                </span>
 
-    margin-bottom: 7px;
-}
+            </button>
 
-.jg-brand p {
-    max-width: 370px;
 
-    margin: auto;
+            <button
+                class="jg-stat-card"
+                onclick="openPage('profilePage')"
+            >
 
-    color: var(--gray-5);
+                <div class="jg-stat-icon">
+                    👤
+                </div>
 
-    font-size: 14px;
-}
+                <strong>
+                    پروفایل
+                </strong>
 
-.jg-benefits {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+                <span>
+                    حساب کاربری
+                </span>
 
-    gap: 8px;
+            </button>
 
-    margin-top: 13px;
+        </div>
 
-    color: var(--gray-5);
 
-    font-size: 12px;
-}
+        <div class="jg-home-note">
 
-.jg-benefits i {
-    color: var(--gray-3);
-    font-style: normal;
-}
+            تمامی تراکنش‌ها و درآمدها در سیستم ثبت می‌شوند.
 
+        </div>
 
-/* =========================================================
-   MAIN AD
-   ========================================================= */
+    </main>
 
-.jg-main-ad-card {
-    width: 100%;
-    min-height: 155px;
 
-    position: relative;
-    overflow: hidden;
+    <!-- =====================================================
+         ADS PAGE
+         ===================================================== -->
 
-    display: flex;
-    align-items: center;
+    <main
+        id="adsPage"
+        class="page"
+    >
 
-    gap: 15px;
+        <div class="page-heading">
 
-    padding: 23px;
+            <span>
+                JG ADS
+            </span>
 
-    background:
-        linear-gradient(
-            135deg,
-            #f8f8f8,
-            #bcbcbc
-        );
+            <h1>
+                تبلیغات
+            </h1>
 
-    color: var(--black);
+            <p>
+                از این بخش می‌توانید تبلیغ رزرو کنید یا در تبلیغات کانال‌ها شرکت کنید.
+            </p>
 
-    border: 1px solid white;
-    border-radius: 19px;
+        </div>
 
-    text-align: right;
 
-    box-shadow:
-        0 18px 45px rgba(255,255,255,.08);
-}
+        <div class="ads-dashboard">
 
-.jg-ad-glow {
-    position: absolute;
+            <div class="ads-dashboard-card">
 
-    width: 140px;
-    height: 140px;
+                <span>
+                    تبلیغات فعال
+                </span>
 
-    left: -50px;
-    top: -50px;
+                <strong id="activeAdsCount">
+                    0
+                </strong>
 
-    border-radius: 50%;
+                <small>
+                    فعال
+                </small>
 
-    background: rgba(255,255,255,.35);
+            </div>
 
-    filter: blur(20px);
-}
 
-.jg-ad-icon {
-    width: 55px;
-    height: 55px;
+            <div class="ads-dashboard-card">
 
-    flex-shrink: 0;
+                <span>
+                    تبلیغات ثبت شده
+                </span>
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+                <strong id="purchasedAdsCount">
+                    0
+                </strong>
 
-    background: var(--black);
-    color: var(--white);
+                <small>
+                    سفارش
+                </small>
 
-    border-radius: 11px;
+            </div>
 
-    font-size: 24px;
-}
 
-.jg-ad-content {
-    flex: 1;
-    position: relative;
-    z-index: 2;
-}
+            <div class="ads-dashboard-card">
 
-.jg-ad-title {
-    display: flex;
-    align-items: center;
+                <span>
+                    ممبرهای سفارش داده شده
+                </span>
 
-    gap: 8px;
+                <strong id="orderedMembersCount">
+                    0
+                </strong>
 
-    margin-bottom: 8px;
-}
+                <small>
+                    ممبر
+                </small>
 
-.jg-ad-title strong {
-    font-size: 17px;
-}
+            </div>
 
-.jg-ad-title span {
-    padding: 5px 8px;
+        </div>
 
-    background: var(--black);
-    color: white;
 
-    border-radius: 6px;
+        <!-- =================================================
+             OWNER / DONER
+             ================================================= -->
 
-    font-size: 10px;
-}
+        <div class="ads-role-title">
 
-.jg-ad-content p {
-    color: #333;
+            <span>
+                AD ROLES
+            </span>
 
-    font-size: 13px;
-    line-height: 1.9;
-}
+            <strong>
+                بخش تبلیغات
+            </strong>
 
-.jg-ad-arrow {
-    font-size: 23px;
-    font-weight: bold;
-}
+        </div>
 
 
-/* =========================================================
-   TITLES
-   ========================================================= */
+        <div class="ads-role-grid">
 
-.jg-section-title,
-.section-title,
-.ads-role-title {
-    display: flex;
-    align-items: center;
+            <!-- OWNER -->
 
-    gap: 9px;
+            <button
+                class="ads-role-card owner"
+                onclick="openOwnerAds()"
+            >
 
-    margin: 28px 0 13px;
-}
+                <div class="ads-role-icon">
+                    🛒
+                </div>
 
-.jg-section-title span,
-.section-title span,
-.ads-role-title span {
-    color: var(--gray-4);
+                <div>
 
-    font-size: 11px;
-    letter-spacing: 2px;
-}
+                    <strong>
+                        Owner
+                    </strong>
 
-.jg-section-title strong,
-.section-title strong,
-.ads-role-title strong {
-    font-size: 16px;
-}
+                    <small>
+                        تبلیغ خودت را سفارش بده
+                    </small>
 
+                </div>
 
-/* =========================================================
-   QUICK ACCESS
-   ========================================================= */
+                <span class="role-arrow">
+                    ←
+                </span>
 
-.jg-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
-}
+            </button>
 
-.jg-stat-card {
-    min-height: 115px;
 
-    display: flex;
-    flex-direction: column;
+            <!-- DONER -->
 
-    align-items: center;
-    justify-content: center;
+            <button
+                class="ads-role-card doner"
+                onclick="openDonerAds()"
+            >
 
-    gap: 7px;
+                <div class="ads-role-icon">
+                    💰
+                </div>
 
-    padding: 13px 8px;
+                <div>
 
-    background: var(--black-2);
-    color: white;
+                    <strong>
+                        Doner
+                    </strong>
 
-    border: 1px solid var(--border);
-    border-radius: 15px;
-}
+                    <small>
+                        با جوین در تبلیغات درآمد بگیر
+                    </small>
 
-.jg-stat-icon {
-    width: 37px;
-    height: 37px;
+                </div>
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+                <span class="role-arrow">
+                    ←
+                </span>
 
-    background: var(--gray-2);
+            </button>
 
-    border-radius: 9px;
+        </div>
 
-    font-size: 17px;
-}
 
-.jg-stat-card strong {
-    font-size: 13px;
-}
+        <!-- Owner -->
 
-.jg-stat-card span {
-    color: var(--gray-5);
-    font-size: 11px;
-}
+        <section
+            id="ownerAdsSection"
+            class="role-section"
+        >
 
-.jg-home-note {
-    margin-top: 19px;
+            <button
+                class="reserve-ad-button"
+                onclick="openReservation()"
+            >
 
-    padding: 14px;
+                <div class="reserve-ad-icon">
+                    +
+                </div>
 
-    background: var(--black-2);
+                <div>
 
-    border: 1px solid var(--border);
-    border-radius: 14px;
+                    <strong>
+                        رزرو تبلیغ جدید
+                    </strong>
 
-    text-align: center;
+                    <small>
+                        تبلیغ خودت را برای کانال‌ها ثبت کن
+                    </small>
 
-    color: var(--gray-5);
+                </div>
 
-    font-size: 11px;
-}
+                <span>
+                    ←
+                </span>
 
+            </button>
 
-/* =========================================================
-   PAGE HEADING
-   ========================================================= */
 
-.page-heading {
-    padding: 20px 0 23px;
-}
+            <div class="section-title">
 
-.page-heading span {
-    color: var(--gray-4);
+                <span>
+                    HISTORY
+                </span>
 
-    font-size: 11px;
-    letter-spacing: 2px;
-}
+                <strong>
+                    تبلیغات من
+                </strong>
 
-.page-heading h1 {
-    margin-top: 7px;
+            </div>
 
-    font-size: 27px;
-}
+            <div id="adHistory">
+            </div>
 
-.page-heading p {
-    margin-top: 8px;
+        </section>
 
-    color: var(--gray-5);
 
-    font-size: 14px;
-    line-height: 1.9;
-}
+        <!-- Doner -->
 
+        <section
+            id="donerAdsSection"
+            class="role-section hidden"
+        >
 
-/* =========================================================
-   ADS DASHBOARD
-   ========================================================= */
+            <div class="doner-intro">
 
-.ads-dashboard {
-    display: grid;
+                <div class="doner-intro-icon">
+                    💰
+                </div>
 
-    grid-template-columns: repeat(3, 1fr);
+                <div>
 
-    gap: 8px;
-}
+                    <strong>
+                        شرکت در تبلیغات
+                    </strong>
 
-.ads-dashboard-card {
-    padding: 15px 8px;
+                    <p>
+                        کانال مناسب را انتخاب کنید، لینک را دریافت کنید و با هر Join کامل
+                        <b>۱۵۰۰ تومان</b>
+                        درآمد بگیرید.
+                    </p>
 
-    background: var(--black-2);
+                </div>
 
-    border: 1px solid var(--border);
-    border-radius: 15px;
+            </div>
 
-    text-align: center;
-}
 
-.ads-dashboard-card span {
-    display: block;
+            <div class="section-title">
 
-    color: var(--gray-5);
+                <span>
+                    AVAILABLE ADS
+                </span>
 
-    font-size: 10px;
-    line-height: 1.8;
-}
+                <strong>
+                    تبلیغات آماده
+                </strong>
 
-.ads-dashboard-card strong {
-    display: block;
+            </div>
 
-    margin: 7px 0;
 
-    font-size: 23px;
-}
+            <div id="donerAdsList">
+            </div>
 
-.ads-dashboard-card small {
-    color: var(--gray-4);
+        </section>
 
-    font-size: 10px;
-}
+    </main>
 
 
-/* =========================================================
-   ROLES
-   ========================================================= */
+    <!-- =====================================================
+         DONER DETAIL
+         ===================================================== -->
 
-.ads-role-grid {
-    display: grid;
+    <main
+        id="donerDetailPage"
+        class="page"
+    >
 
-    grid-template-columns: 1fr 1fr;
+        <div class="reservation-header">
 
-    gap: 9px;
-}
+            <button onclick="openDonerAds()">
+                →
+            </button>
 
-.ads-role-card {
-    min-height: 125px;
+            <div>
 
-    display: flex;
-    align-items: center;
+                <span>
+                    DONER
+                </span>
 
-    gap: 11px;
+                <h1>
+                    جزئیات تبلیغ
+                </h1>
 
-    padding: 15px;
+            </div>
 
-    background: var(--black-2);
-    color: white;
+        </div>
 
-    border: 1px solid var(--border);
-    border-radius: 16px;
 
-    text-align: right;
-}
+        <div id="donerDetail">
+        </div>
 
-.ads-role-card > div:nth-child(2) {
-    flex: 1;
+    </main>
 
-    display: flex;
-    flex-direction: column;
 
-    gap: 5px;
-}
+    <!-- =====================================================
+         RESERVATION PAGE
+         ===================================================== -->
 
-.ads-role-card strong {
-    font-size: 15px;
-}
+    <main
+        id="reservationPage"
+        class="page"
+    >
 
-.ads-role-card small {
-    color: var(--gray-5);
+        <div class="reservation-header">
 
-    font-size: 10px;
-    line-height: 1.8;
-}
+            <button onclick="openPage('adsPage')">
+                →
+            </button>
 
-.ads-role-icon {
-    width: 42px;
-    height: 42px;
+            <div>
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+                <span>
+                    JG ADS
+                </span>
 
-    flex-shrink: 0;
+                <h1>
+                    رزرو تبلیغ
+                </h1>
 
-    border-radius: 10px;
+            </div>
 
-    background: var(--gray-2);
+        </div>
 
-    font-size: 19px;
-}
 
-.ads-role-card.owner:hover {
-    border-color: var(--blue);
-}
+        <!-- Stations -->
 
-.ads-role-card.doner:hover {
-    border-color: var(--green);
-}
+        <div class="reservation-stations">
 
-.role-arrow {
-    color: var(--gray-5);
+            <div
+                class="reservation-station active"
+                id="station1"
+            >
 
-    font-size: 18px;
-}
+                <span>
+                    ۱
+                </span>
 
+                <small>
+                    نوع
+                </small>
 
-/* =========================================================
-   RESERVE
-   ========================================================= */
+            </div>
 
-.reserve-ad-button {
-    width: 100%;
 
-    display: flex;
-    align-items: center;
+            <div class="station-line"></div>
 
-    gap: 12px;
 
-    margin-top: 10px;
+            <div
+                class="reservation-station"
+                id="station2"
+            >
 
-    padding: 16px;
+                <span>
+                    ۲
+                </span>
 
-    background: var(--white);
-    color: var(--black);
+                <small>
+                    کانال
+                </small>
 
-    border-radius: 15px;
+            </div>
 
-    text-align: right;
-}
 
-.reserve-ad-icon {
-    width: 42px;
-    height: 42px;
+            <div class="station-line"></div>
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
 
-    background: var(--black);
-    color: white;
+            <div
+                class="reservation-station"
+                id="station3"
+            >
 
-    border-radius: 9px;
+                <span>
+                    ۳
+                </span>
 
-    font-size: 21px;
-}
+                <small>
+                    تبلیغ
+                </small>
 
-.reserve-ad-button div:nth-child(2) {
-    flex: 1;
+            </div>
 
-    display: flex;
-    flex-direction: column;
 
-    gap: 4px;
-}
+            <div class="station-line"></div>
 
-.reserve-ad-button strong {
-    font-size: 14px;
-}
 
-.reserve-ad-button small {
-    color: #666;
-    font-size: 11px;
-}
+            <div
+                class="reservation-station"
+                id="station4"
+            >
 
-.reserve-ad-button > span {
-    font-size: 19px;
-}
+                <span>
+                    ۴
+                </span>
 
+                <small>
+                    تایید
+                </small>
 
-/* =========================================================
-   DONER INTRO
-   ========================================================= */
+            </div>
 
-.doner-intro {
-    display: flex;
-    align-items: center;
+        </div>
 
-    gap: 12px;
 
-    margin-top: 5px;
+        <!-- Step 1 -->
 
-    padding: 15px;
+        <section
+            id="reservationStep1"
+            class="reservation-step active"
+        >
 
-    background:
-        rgba(34,197,94,.08);
+            <div class="reservation-step-title">
 
-    border: 1px solid rgba(34,197,94,.25);
+                <span>
+                    STEP 01
+                </span>
 
-    border-radius: 16px;
-}
+                <h2>
+                    نوع تبلیغ را انتخاب کنید
+                </h2>
 
-.doner-intro-icon {
-    width: 46px;
-    height: 46px;
+                <p>
+                    اطلاعات اولیه کمپین را مشخص کنید.
+                </p>
 
-    flex-shrink: 0;
+            </div>
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
 
-    background: rgba(34,197,94,.14);
+            <div class="reservation-field">
 
-    border-radius: 11px;
+                <label>
+                    دسته‌بندی
+                </label>
 
-    font-size: 21px;
-}
+                <div class="category-grid">
 
-.doner-intro strong {
-    display: block;
+                    <button
+                        data-category="سرگرمی"
+                        onclick="selectCategory(this)"
+                    >
+                        سرگرمی
+                    </button>
 
-    font-size: 14px;
-}
+                    <button
+                        data-category="اخبار"
+                        onclick="selectCategory(this)"
+                    >
+                        اخبار
+                    </button>
 
-.doner-intro p {
-    margin-top: 5px;
+                    <button
+                        data-category="کریپتو"
+                        onclick="selectCategory(this)"
+                    >
+                        کریپتو
+                    </button>
 
-    color: var(--gray-5);
+                    <button
+                        data-category="کسب‌وکار"
+                        onclick="selectCategory(this)"
+                    >
+                        کسب‌وکار
+                    </button>
 
-    font-size: 11px;
-    line-height: 1.9;
-}
+                    <button
+                        data-category="آموزشی"
+                        onclick="selectCategory(this)"
+                    >
+                        آموزشی
+                    </button>
 
-.doner-intro b {
-    color: var(--green);
-}
+                    <button
+                        data-category="سایر"
+                        onclick="selectCategory(this)"
+                    >
+                        سایر
+                    </button>
 
+                </div>
 
-/* =========================================================
-   DONER AD CARD
-   ========================================================= */
+            </div>
 
-.doner-ad-card {
-    margin-bottom: 9px;
 
-    padding: 15px;
+            <div class="reservation-field">
 
-    background: var(--black-2);
+                <label>
+                    نوع کانال
+                </label>
 
-    border: 1px solid var(--border);
-    border-radius: 16px;
-}
+                <div class="channel-type-grid">
 
-.doner-ad-header {
-    display: flex;
-    align-items: flex-start;
+                    <button
+                        id="publicChannelType"
+                        class="channel-type"
+                        onclick="selectChannelType('public')"
+                    >
 
-    gap: 11px;
-}
+                        <div class="channel-type-icon">
+                            🌐
+                        </div>
 
-.doner-channel-avatar {
-    width: 45px;
-    height: 45px;
+                        <strong>
+                            پابلیک
+                        </strong>
 
-    flex-shrink: 0;
+                        <small>
+                            کانال عمومی با لینک مستقیم
+                        </small>
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+                    </button>
 
-    background: var(--white);
-    color: var(--black);
 
-    border-radius: 11px;
+                    <button
+                        id="privateChannelType"
+                        class="channel-type"
+                        onclick="selectChannelType('private')"
+                    >
 
-    font-weight: 900;
-}
+                        <div class="channel-type-icon">
+                            🔒
+                        </div>
 
-.doner-ad-main {
-    flex: 1;
+                        <strong>
+                            پرایوت
+                        </strong>
 
-    display: flex;
-    flex-direction: column;
+                        <small>
+                            کانال خصوصی با لینک دعوت
+                        </small>
 
-    gap: 4px;
-}
+                    </button>
 
-.doner-ad-main strong {
-    font-size: 14px;
-}
+                </div>
 
-.doner-ad-main small {
-    color: var(--gray-5);
+            </div>
 
-    font-size: 10px;
-}
 
-.doner-ad-price {
-    color: var(--green);
+            <div class="reservation-field">
 
-    font-size: 12px;
-    font-weight: bold;
-}
+                <label>
+                    تعداد ممبر مورد نیاز
+                </label>
 
-.doner-ad-info {
-    display: grid;
+                <div class="member-count-grid">
 
-    grid-template-columns: 1fr 1fr;
+                    <button onclick="selectMemberCount(100, this)">
+                        ۱۰۰
+                    </button>
 
-    gap: 7px;
+                    <button onclick="selectMemberCount(500, this)">
+                        ۵۰۰
+                    </button>
 
-    margin-top: 13px;
-}
+                    <button onclick="selectMemberCount(1000, this)">
+                        ۱۰۰۰
+                    </button>
 
-.doner-ad-info-box {
-    padding: 10px;
+                    <button onclick="selectMemberCount(5000, this)">
+                        ۵۰۰۰
+                    </button>
 
-    background: #151515;
+                    <button onclick="selectMemberCount(10000, this)">
+                        ۱۰٬۰۰۰
+                    </button>
 
-    border: 1px solid #252525;
+                    <button onclick="selectMemberCount(20000, this)">
+                        ۲۰٬۰۰۰
+                    </button>
 
-    border-radius: 10px;
-}
+                </div>
 
-.doner-ad-info-box span {
-    display: block;
 
-    color: var(--gray-4);
+                <input
+                    id="customMemberCount"
+                    class="custom-member-input"
+                    type="number"
+                    min="100"
+                    placeholder="تعداد دلخواه، حداقل ۱۰۰ ممبر"
+                    oninput="selectCustomMemberCount()"
+                >
 
-    font-size: 9px;
-}
+            </div>
 
-.doner-ad-info-box strong {
-    display: block;
 
-    margin-top: 4px;
+            <button
+                id="step1Continue"
+                class="reservation-continue disabled"
+                disabled
+                onclick="nextReservationStep(2)"
+            >
+                ادامه
+            </button>
 
-    font-size: 11px;
-}
+        </section>
 
-.doner-join-button {
-    width: 100%;
 
-    height: 44px;
+        <!-- Step 2 -->
 
-    margin-top: 11px;
+        <section
+            id="reservationStep2"
+            class="reservation-step"
+        >
 
-    background: #383838;
-    color: white;
+            <div class="reservation-step-title">
 
-    border: 1px solid #4b4b4b;
+                <span>
+                    STEP 02
+                </span>
 
-    border-radius: 11px;
+                <h2>
+                    کانال تبلیغ را انتخاب کنید
+                </h2>
 
-    font-size: 12px;
-    font-weight: bold;
-}
+                <p>
+                    یکی از کانال‌های ثبت‌شده را انتخاب کنید.
+                </p>
 
-.doner-join-button:hover {
-    background: #474747;
-}
+            </div>
 
 
-/* =========================================================
-   DONER DETAIL
-   ========================================================= */
+            <div class="registered-channels">
 
-.doner-detail-card {
-    overflow: hidden;
+                <button
+                    class="registered-channel"
+                    onclick="selectRegisteredChannel(this, '@ExampleChannel')"
+                >
 
-    background: var(--black-2);
+                    <div class="registered-channel-avatar">
+                        E
+                    </div>
 
-    border: 1px solid var(--border);
-    border-radius: 17px;
-}
+                    <span>
 
-.doner-detail-head {
-    display: flex;
-    align-items: center;
+                        <strong>
+                            Example Channel
+                        </strong>
 
-    gap: 12px;
+                        <small>
+                            @ExampleChannel
+                        </small>
 
-    padding: 16px;
+                    </span>
 
-    border-bottom: 1px solid var(--border);
-}
+                    <b>
+                        پابلیک
+                    </b>
 
-.doner-detail-avatar {
-    width: 52px;
-    height: 52px;
+                </button>
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
 
-    background: var(--white);
-    color: var(--black);
+                <button
+                    class="registered-channel"
+                    onclick="selectRegisteredChannel(this, '@JGChannel')"
+                >
 
-    border-radius: 12px;
+                    <div class="registered-channel-avatar">
+                        J
+                    </div>
 
-    font-size: 19px;
-    font-weight: 900;
-}
+                    <span>
 
-.doner-detail-head > div:last-child {
-    display: flex;
-    flex-direction: column;
+                        <strong>
+                            JG Channel
+                        </strong>
 
-    gap: 4px;
-}
+                        <small>
+                            @JGChannel
+                        </small>
 
-.doner-detail-head strong {
-    font-size: 15px;
-}
+                    </span>
 
-.doner-detail-head small {
-    color: var(--gray-5);
+                    <b>
+                        پابلیک
+                    </b>
 
-    font-size: 10px;
-}
+                </button>
 
-.doner-detail-body {
-    padding: 15px;
-}
+            </div>
 
-.doner-info-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
 
-    gap: 15px;
+            <button
+                class="add-channel-button"
+                onclick="addNewChannel()"
+            >
 
-    padding: 12px 0;
+                افزودن کانال جدید
 
-    border-bottom: 1px solid #292929;
-}
+                <span>
+                    +
+                </span>
 
-.doner-info-row:last-child {
-    border-bottom: 0;
-}
+            </button>
 
-.doner-info-row span {
-    color: var(--gray-5);
 
-    font-size: 11px;
-}
+            <button
+                id="step2Continue"
+                class="reservation-continue disabled"
+                disabled
+                onclick="nextReservationStep(3)"
+            >
+                ادامه
+            </button>
 
-.doner-info-row strong {
-    max-width: 65%;
+        </section>
 
-    font-size: 12px;
 
-    text-align: left;
+        <!-- Step 3 -->
 
-    word-break: break-word;
-}
+        <section
+            id="reservationStep3"
+            class="reservation-step"
+        >
 
-.doner-earning {
-    margin-top: 12px;
+            <div class="reservation-step-title">
 
-    padding: 15px;
+                <span>
+                    STEP 03
+                </span>
 
-    background: rgba(34,197,94,.08);
+                <h2>
+                    اطلاعات تبلیغ
+                </h2>
 
-    border: 1px solid rgba(34,197,94,.25);
+                <p>
+                    عنوان و لینک بنر تبلیغ را وارد کنید.
+                </p>
 
-    border-radius: 13px;
+            </div>
 
-    text-align: center;
-}
 
-.doner-earning span {
-    display: block;
+            <div class="reservation-field">
 
-    color: var(--gray-5);
+                <label>
+                    عنوان تبلیغ
+                </label>
 
-    font-size: 11px;
-}
+                <input
+                    id="advertisementTitle"
+                    class="reservation-input"
+                    type="text"
+                    placeholder="مثلاً: معرفی کانال آموزشی"
+                    oninput="validateReservationStep3()"
+                >
 
-.doner-earning strong {
-    display: block;
+            </div>
 
-    margin-top: 4px;
 
-    color: var(--green);
+            <div class="reservation-field">
 
-    font-size: 23px;
-}
+                <label>
+                    لینک بنر
+                </label>
 
+                <input
+                    id="bannerChannelLink"
+                    class="reservation-input"
+                    type="url"
+                    placeholder="https://t.me/YourChannel"
+                    oninput="validateReservationStep3()"
+                >
 
-/* =========================================================
-   CHECKLIST
-   ========================================================= */
+            </div>
 
-.doner-checklist {
-    display: flex;
-    flex-direction: column;
 
-    gap: 0;
+            <button
+                id="step3Continue"
+                class="reservation-continue disabled"
+                disabled
+                onclick="nextReservationStep(4)"
+            >
+                مشاهده خلاصه
+            </button>
 
-    margin-top: 15px;
+        </section>
 
-    padding: 14px;
 
-    background: #141414;
+        <!-- Step 4 -->
 
-    border: 1px solid var(--border);
+        <section
+            id="reservationStep4"
+            class="reservation-step"
+        >
 
-    border-radius: 14px;
-}
+            <div class="reservation-step-title">
 
-.doner-check-item {
-    display: flex;
-    align-items: center;
+                <span>
+                    STEP 04
+                </span>
 
-    gap: 11px;
+                <h2>
+                    تایید رزرو
+                </h2>
 
-    min-height: 48px;
+                <p>
+                    اطلاعات را بررسی کرده و رزرو را ثبت کنید.
+                </p>
 
-    border-bottom: 1px solid #292929;
-}
+            </div>
 
-.doner-check-item:last-child {
-    border-bottom: 0;
-}
 
-.check-icon {
-    width: 27px;
-    height: 27px;
+            <div class="reservation-summary">
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+                <div class="summary-row">
 
-    flex-shrink: 0;
+                    <span>
+                        کانال
+                    </span>
 
-    background: var(--gray-2);
-    color: var(--gray-5);
+                    <strong id="summaryChannel">
+                        -
+                    </strong>
 
-    border-radius: 50%;
+                </div>
 
-    font-size: 12px;
-}
 
-.doner-check-item.done .check-icon {
-    background: rgba(34,197,94,.16);
+                <div class="summary-row">
 
-    color: var(--green);
+                    <span>
+                        دسته‌بندی
+                    </span>
 
-    border: 1px solid rgba(34,197,94,.3);
-}
+                    <strong id="summaryCategory">
+                        -
+                    </strong>
 
-.doner-check-item strong {
-    font-size: 12px;
-}
+                </div>
 
-.doner-check-item small {
-    margin-right: auto;
 
-    color: var(--gray-5);
+                <div class="summary-row">
 
-    font-size: 10px;
-}
+                    <span>
+                        ممبر
+                    </span>
 
+                    <strong id="summaryMembers">
+                        -
+                    </strong>
 
-/* =========================================================
-   UNIQUE LINK
-   ========================================================= */
+                </div>
 
-.unique-link-box {
-    margin-top: 13px;
 
-    padding: 14px;
+                <div class="summary-row">
 
-    background: #151515;
+                    <span>
+                        نوع کانال
+                    </span>
 
-    border: 1px solid var(--border);
+                    <strong id="summaryChannelType">
+                        -
+                    </strong>
 
-    border-radius: 14px;
-}
+                </div>
 
-.unique-link-box > span {
-    display: block;
 
-    color: var(--gray-5);
+                <div class="summary-row">
 
-    font-size: 11px;
+                    <span>
+                        عنوان
+                    </span>
 
-    margin-bottom: 8px;
-}
+                    <strong id="summaryTitle">
+                        -
+                    </strong>
 
-.unique-link-row {
-    display: flex;
+                </div>
 
-    gap: 7px;
-}
 
-.unique-link-input {
-    flex: 1;
+                <div class="summary-row">
 
-    min-width: 0;
+                    <span>
+                        بنر
+                    </span>
 
-    height: 43px;
+                    <strong
+                        id="summaryBanner"
+                        class="summary-link"
+                    >
+                        -
+                    </strong>
 
-    padding: 0 11px;
+                </div>
 
-    background: var(--black);
-    color: var(--white);
 
-    border: 1px solid var(--border);
+                <div class="summary-row">
 
-    border-radius: 9px;
+                    <span>
+                        مبلغ تبلیغ
+                    </span>
 
-    outline: none;
+                    <strong id="summaryPrice">
+                        -
+                    </strong>
 
-    direction: ltr;
+                </div>
 
-    font-size: 10px;
-}
 
-.copy-link-button {
-    width: 70px;
+                <div class="summary-row">
 
-    height: 43px;
+                    <span>
+                        کارمزد
+                    </span>
 
-    background: var(--white);
-    color: var(--black);
+                    <strong id="summaryFee">
+                        -
+                    </strong>
 
-    border-radius: 9px;
+                </div>
 
-    font-size: 11px;
-    font-weight: bold;
-}
 
+                <div class="summary-total">
 
-/* =========================================================
-   AD HISTORY
-   ========================================================= */
+                    <span>
+                        مبلغ نهایی
+                    </span>
 
-.ad-history-card {
-    padding: 15px;
-    margin-bottom: 9px;
+                    <strong id="summaryTotal">
+                        -
+                    </strong>
 
-    background: var(--black-2);
+                </div>
 
-    border: 1px solid var(--border);
-    border-radius: 15px;
-}
+            </div>
 
-.ad-history-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
 
-    gap: 10px;
-}
+            <div class="reservation-warning">
 
-.ad-history-top > div {
-    display: flex;
-    flex-direction: column;
+                <span>
+                    !
+                </span>
 
-    gap: 5px;
-}
+                <p>
+                    پس از ثبت رزرو، درخواست برای بررسی ارسال می‌شود.
+                </p>
 
-.ad-history-top strong {
-    font-size: 14px;
-}
+            </div>
 
-.ad-history-top small {
-    color: var(--gray-5);
 
-    font-size: 10px;
-}
+            <button
+                class="reservation-submit"
+                onclick="submitReservation()"
+            >
+                ثبت رزرو تبلیغ
+            </button>
 
-.ad-history-top > span {
-    padding: 5px 8px;
+        </section>
 
-    background: var(--gray-2);
+    </main>
 
-    border: 1px solid var(--gray-3);
 
-    border-radius: 8px;
+    <!-- =====================================================
+         WALLET
+         ===================================================== -->
 
-    color: var(--gray-5);
+    <main
+        id="walletPage"
+        class="page"
+    >
 
-    font-size: 10px;
-}
+        <div class="page-heading">
 
-.ad-history-info {
-    display: grid;
+            <span>
+                WALLET
+            </span>
 
-    grid-template-columns: repeat(2, 1fr);
+            <h1>
+                کیف پول
+            </h1>
 
-    gap: 7px;
+            <p>
+                موجودی و تراکنش‌های حساب شما.
+            </p>
 
-    margin-top: 13px;
-}
+        </div>
 
-.ad-history-info > div {
-    padding: 10px;
 
-    background: #111;
+        <div class="wallet-card">
 
-    border: 1px solid #252525;
+            <small>
+                موجودی فعلی
+            </small>
 
-    border-radius: 10px;
-}
+            <div class="wallet-balance">
 
-.ad-history-info small {
-    display: block;
+                <strong id="walletBalance">
+                    0
+                </strong>
 
-    margin-bottom: 5px;
+                <span>
+                    تومان
+                </span>
 
-    color: var(--gray-4);
+            </div>
 
-    font-size: 9px;
-}
 
-.ad-history-info strong {
-    font-size: 11px;
-}
+            <button onclick="withdraw()">
+                درخواست برداشت
+            </button>
 
+        </div>
 
-/* =========================================================
-   EMPTY
-   ========================================================= */
 
-.ad-empty,
-.empty-state {
-    padding: 34px 15px;
+        <div class="wallet-accepted-box">
 
-    background: var(--black-2);
+            <div class="wallet-box-header">
 
-    border: 1px dashed var(--gray-3);
+                <div>
 
-    border-radius: 15px;
+                    <strong>
+                        درآمد تایید شده
+                    </strong>
 
-    text-align: center;
-}
+                    <small>
+                        مجموع درآمد قابل مشاهده
+                    </small>
 
-.ad-empty div,
-.empty-state > div {
-    margin-bottom: 10px;
+                </div>
 
-    font-size: 29px;
-}
+                <strong
+                    class="accepted-total"
+                    id="acceptedIncome"
+                >
+                    +0
+                </strong>
 
-.ad-empty strong,
-.empty-state strong {
-    display: block;
+            </div>
 
-    font-size: 14px;
-}
 
-.ad-empty small,
-.empty-state p {
-    display: block;
+            <div class="wallet-transaction income">
 
-    margin-top: 7px;
+                <div class="transaction-reason">
 
-    color: var(--gray-5);
+                    <div class="transaction-icon">
+                        ↑
+                    </div>
 
-    font-size: 11px;
-}
+                    <div>
 
+                        <strong>
+                            ورود
+                        </strong>
 
-/* =========================================================
-   RESERVATION
-   ========================================================= */
+                        <small>
+                            درآمد از تبلیغات
+                        </small>
 
-.reservation-header {
-    display: flex;
-    align-items: center;
+                    </div>
 
-    gap: 12px;
+                </div>
 
-    padding: 15px 0 21px;
-}
+                <strong class="transaction-amount">
+                    +۰ تومان
+                </strong>
 
-.reservation-header > button {
-    width: 42px;
-    height: 42px;
+            </div>
 
-    background: var(--black-2);
-    color: white;
 
-    border: 1px solid var(--border);
+            <div class="wallet-transaction expense">
 
-    border-radius: 11px;
+                <div class="transaction-reason">
 
-    font-size: 19px;
-}
+                    <div class="transaction-icon">
+                        ↓
+                    </div>
 
-.reservation-header span {
-    color: var(--gray-4);
+                    <div>
 
-    font-size: 10px;
-}
+                        <strong>
+                            خروج
+                        </strong>
 
-.reservation-header h1 {
-    margin-top: 5px;
+                        <small>
+                            هزینه تبلیغات
+                        </small>
 
-    font-size: 25px;
-}
+                    </div>
 
-.reservation-stations {
-    width: 100%;
+                </div>
 
-    display: flex;
-    align-items: center;
+                <strong class="transaction-amount">
+                    -۰ تومان
+                </strong>
 
-    margin-bottom: 30px;
-}
+            </div>
 
-.reservation-station {
-    flex-shrink: 0;
 
-    display: flex;
-    flex-direction: column;
+            <div class="wallet-transaction withdraw">
 
-    align-items: center;
+                <div class="transaction-reason">
 
-    gap: 5px;
-}
+                    <div class="transaction-icon">
+                        ↗
+                    </div>
 
-.reservation-station span {
-    width: 37px;
-    height: 37px;
+                    <div>
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+                        <strong>
+                            برداشت
+                        </strong>
 
-    background: var(--gray-2);
-    color: var(--gray-5);
+                        <small>
+                            برداشت از کیف پول
+                        </small>
 
-    border: 1px solid var(--gray-3);
+                    </div>
 
-    border-radius: 11px;
+                </div>
 
-    font-size: 11px;
-}
+                <strong class="transaction-amount">
+                    -۰ تومان
+                </strong>
 
-.reservation-station small {
-    color: var(--gray-4);
+            </div>
 
-    font-size: 9px;
-}
+        </div>
 
-.reservation-station.active span {
-    background: var(--white);
-    color: var(--black);
+    </main>
 
-    border-color: white;
-}
 
-.reservation-station.completed span {
-    background: var(--gray-3);
-    color: white;
-}
+    <!-- =====================================================
+         PROFILE
+         ===================================================== -->
 
-.station-line {
-    flex: 1;
+    <main
+        id="profilePage"
+        class="page"
+    >
 
-    height: 1px;
+        <div class="profile-header">
 
-    margin: 0 5px 19px;
+            <div
+                class="profile-big-avatar"
+                id="profileAvatar"
+            >
+                ک
+            </div>
 
-    background: var(--gray-3);
-}
+            <h1 id="profileName">
+                کاربر
+            </h1>
 
-.reservation-step {
-    display: none;
-}
+            <p id="profileUsername">
+                حساب تلگرام
+            </p>
 
-.reservation-step.active {
-    display: block;
+        </div>
 
-    animation: pageIn .25s ease;
-}
 
-.reservation-step-title {
-    margin-bottom: 21px;
-}
+        <div class="profile-box">
 
-.reservation-step-title span {
-    color: var(--gray-4);
+            <div class="profile-row">
 
-    font-size: 10px;
-}
+                <span>
+                    Telegram ID
+                </span>
 
-.reservation-step-title h2 {
-    margin-top: 7px;
+                <strong id="telegramId">
+                    ---
+                </strong>
 
-    font-size: 21px;
-}
+            </div>
 
-.reservation-step-title p {
-    margin-top: 7px;
 
-    color: var(--gray-5);
+            <div class="profile-row">
 
-    font-size: 13px;
-    line-height: 1.9;
-}
+                <span>
+                    تبلیغات خریداری شده
+                </span>
 
-.reservation-field {
-    margin-bottom: 21px;
-}
+                <strong id="profilePurchasedAds">
+                    0
+                </strong>
 
-.reservation-field label {
-    display: block;
+            </div>
 
-    margin-bottom: 9px;
 
-    font-size: 14px;
-    font-weight: bold;
-}
+            <div class="profile-row">
 
+                <span>
+                    ممبر سفارش داده شده
+                </span>
 
-/* =========================================================
-   CATEGORY
-   ========================================================= */
+                <strong id="memberCount">
+                    0
+                </strong>
 
-.category-grid {
-    display: grid;
+            </div>
 
-    grid-template-columns: repeat(3, 1fr);
 
-    gap: 9px;
-}
+            <div class="profile-row">
 
-.category-grid button {
-    min-height: 51px;
+                <span>
+                    کمپین‌های فعال
+                </span>
 
-    background: var(--black-2);
-    color: var(--gray-5);
+                <strong id="campaignCount">
+                    0
+                </strong>
 
-    border: 1px solid var(--border);
+            </div>
 
-    border-radius: 12px;
 
-    font-size: 12px;
-}
+            <div class="profile-row">
 
-.category-grid button.selected {
-    background: var(--white);
-    color: var(--black);
+                <span>
+                    لینک‌ها
+                </span>
 
-    border-color: white;
+                <strong id="linkCount">
+                    0
+                </strong>
 
-    font-weight: bold;
-}
+            </div>
 
+        </div>
 
-/* =========================================================
-   CHANNEL TYPE
-   ========================================================= */
+    </main>
 
-.channel-type-grid {
-    display: grid;
 
-    grid-template-columns: 1fr 1fr;
+    <!-- =====================================================
+         LINKS
+         ===================================================== -->
 
-    gap: 9px;
-}
+    <main
+        id="linksPage"
+        class="page"
+    >
 
-.channel-type {
-    min-height: 150px;
+        <div class="page-heading">
 
-    padding: 15px;
+            <span>
+                LINKS
+            </span>
 
-    background: var(--black-2);
-    color: white;
+            <h1>
+                لینک‌های من
+            </h1>
 
-    border: 1px solid var(--border);
+            <p>
+                لینک‌های اختصاصی تبلیغات.
+            </p>
 
-    border-radius: 15px;
+        </div>
 
-    text-align: right;
-}
 
-.channel-type-icon {
-    width: 38px;
-    height: 38px;
+        <div id="linksContainer">
+        </div>
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    </main>
 
-    margin-bottom: 12px;
 
-    background: var(--gray-2);
+    <!-- =====================================================
+         BOTTOM NAV
+         ===================================================== -->
 
-    border-radius: 9px;
-}
+    <nav class="bottom-nav">
 
-.channel-type strong {
-    display: block;
+        <button
+            class="nav-item active"
+            data-page="homePage"
+            onclick="openPage('homePage')"
+        >
 
-    font-size: 14px;
-}
+            <span>
+                ⌂
+            </span>
 
-.channel-type small {
-    display: block;
+            خانه
 
-    margin-top: 7px;
+        </button>
 
-    color: var(--gray-5);
 
-    font-size: 11px;
-    line-height: 1.9;
-}
+        <button
+            class="nav-item"
+            data-page="adsPage"
+            onclick="openPage('adsPage')"
+        >
 
-.channel-type.public-selected {
-    background: rgba(40,124,255,.12);
-    border-color: var(--blue);
-}
+            <span>
+                📢
+            </span>
 
-.channel-type.public-selected .channel-type-icon {
-    background: rgba(40,124,255,.18);
-    color: var(--blue);
-}
+            تبلیغات
 
-.channel-type.private-selected {
-    background: rgba(239,68,68,.12);
-    border-color: var(--red);
-}
+        </button>
 
-.channel-type.private-selected .channel-type-icon {
-    background: rgba(239,68,68,.18);
-    color: var(--red);
-}
 
+        <button
+            class="nav-item"
+            data-page="walletPage"
+            onclick="openPage('walletPage')"
+        >
 
-/* =========================================================
-   MEMBERS
-   ========================================================= */
+            <span>
+                💳
+            </span>
 
-.member-count-grid {
-    display: grid;
+            کیف پول
 
-    grid-template-columns: repeat(3, 1fr);
+        </button>
 
-    gap: 8px;
-}
 
-.member-count-grid button {
-    height: 50px;
+        <button
+            class="nav-item"
+            data-page="linksPage"
+            onclick="openPage('linksPage')"
+        >
 
-    background: var(--black-2);
-    color: var(--gray-5);
+            <span>
+                🔗
+            </span>
 
-    border: 1px solid var(--border);
+            لینک‌ها
 
-    border-radius: 11px;
+        </button>
 
-    font-size: 12px;
-}
 
-.member-count-grid button.selected {
-    background: var(--white);
-    color: var(--black);
+        <button
+            class="nav-item"
+            data-page="profilePage"
+            onclick="openPage('profilePage')"
+        >
 
-    border-color: white;
+            <span>
+                👤
+            </span>
 
-    font-weight: bold;
-}
+            پروفایل
 
-.custom-member-input,
-.reservation-input {
-    width: 100%;
-    height: 52px;
+        </button>
 
-    margin-top: 9px;
+    </nav>
 
-    padding: 0 14px;
+</div>
 
-    outline: none;
 
-    background: var(--black-2);
-    color: white;
+<script src="app.js"></script>
 
-    border: 1px solid var(--border);
-
-    border-radius: 12px;
-
-    font-size: 13px;
-}
-
-.custom-member-input:focus,
-.reservation-input:focus {
-    background: var(--black-3);
-
-    border-color: var(--white);
-}
-
-.custom-member-input::placeholder,
-.reservation-input::placeholder {
-    color: #6d6d6d;
-
-    font-size: 11px;
-}
-
-
-/* =========================================================
-   CONTINUE
-   ========================================================= */
-
-.reservation-continue {
-    width: 100%;
-    height: 53px;
-
-    margin-top: 8px;
-
-    background: var(--white);
-    color: var(--black);
-
-    border-radius: 13px;
-
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.reservation-continue.disabled,
-.reservation-continue:disabled {
-    background: var(--gray-2);
-    color: #666;
-
-    border: 1px solid var(--border);
-}
-
-
-/* =========================================================
-   REGISTERED
-   ========================================================= */
-
-.registered-channels {
-    display: flex;
-    flex-direction: column;
-
-    gap: 9px;
-}
-
-.registered-channel {
-    width: 100%;
-
-    display: flex;
-    align-items: center;
-
-    gap: 11px;
-
-    padding: 13px;
-
-    background: var(--black-2);
-    color: white;
-
-    border: 1px solid var(--border);
-
-    border-radius: 14px;
-
-    text-align: right;
-}
-
-.registered-channel.selected {
-    background: var(--gray-1);
-    border-color: var(--white);
-}
-
-.registered-channel-avatar {
-    width: 44px;
-    height: 44px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    background: var(--white);
-    color: var(--black);
-
-    border-radius: 9px;
-
-    font-weight: 900;
-}
-
-.registered-channel > span {
-    flex: 1;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 4px;
-}
-
-.registered-channel strong {
-    font-size: 13px;
-}
-
-.registered-channel small {
-    color: var(--gray-5);
-
-    font-size: 10px;
-}
-
-.registered-channel b {
-    color: var(--gray-5);
-
-    font-size: 10px;
-}
-
-.add-channel-button {
-    width: 100%;
-    height: 48px;
-
-    margin-top: 10px;
-
-    background: transparent;
-    color: var(--gray-5);
-
-    border: 1px dashed var(--gray-3);
-
-    border-radius: 13px;
-
-    font-size: 11px;
-}
-
-.add-channel-button span {
-    margin-left: 6px;
-
-    font-size: 17px;
-}
-
-
-/* =========================================================
-   SUMMARY
-   ========================================================= */
-
-.reservation-summary {
-    overflow: hidden;
-
-    background: var(--black-2);
-
-    border: 1px solid var(--border);
-
-    border-radius: 15px;
-}
-
-.summary-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 15px;
-
-    padding: 14px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.summary-row span {
-    color: var(--gray-5);
-
-    font-size: 11px;
-}
-
-.summary-row strong {
-    max-width: 62%;
-
-    font-size: 11px;
-
-    text-align: left;
-
-    word-break: break-word;
-}
-
-.summary-total {
-    display: flex;
-    justify-content: space-between;
-
-    padding: 18px 14px;
-
-    background: var(--white);
-    color: var(--black);
-}
-
-.summary-total span {
-    font-size: 12px;
-}
-
-.summary-total strong {
-    font-size: 16px;
-}
-
-.reservation-warning {
-    display: flex;
-
-    gap: 9px;
-
-    margin-top: 10px;
-
-    padding: 13px;
-
-    background: #181818;
-
-    border: 1px solid #303030;
-
-    border-radius: 13px;
-}
-
-.reservation-warning > span {
-    width: 24px;
-    height: 24px;
-
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--white);
-    color: var(--black);
-
-    border-radius: 6px;
-
-    font-weight: bold;
-}
-
-.reservation-warning p {
-    color: var(--gray-5);
-
-    font-size: 11px;
-    line-height: 1.9;
-}
-
-.reservation-submit {
-    width: 100%;
-    height: 54px;
-
-    margin-top: 10px;
-
-    background: var(--white);
-    color: var(--black);
-
-    border-radius: 13px;
-
-    font-size: 14px;
-    font-weight: 900;
-}
-
-
-/* =========================================================
-   WALLET
-   ========================================================= */
-
-.wallet-card {
-    padding: 23px;
-
-    background: var(--white);
-    color: var(--black);
-
-    border-radius: 18px;
-}
-
-.wallet-card small {
-    color: #666;
-
-    font-size: 12px;
-}
-
-.wallet-balance {
-    display: flex;
-    align-items: baseline;
-
-    gap: 7px;
-
-    margin: 10px 0 18px;
-}
-
-.wallet-balance strong {
-    font-size: 36px;
-}
-
-.wallet-balance span {
-    color: #555;
-
-    font-size: 12px;
-}
-
-.wallet-card button {
-    width: 100%;
-    height: 43px;
-
-    background: var(--black);
-    color: white;
-
-    border-radius: 10px;
-
-    font-size: 12px;
-}
-
-
-/* =========================================================
-   TRANSACTIONS
-   ========================================================= */
-
-.wallet-accepted-box {
-    margin-top: 11px;
-
-    overflow: hidden;
-
-    background: var(--black-2);
-
-    border: 1px solid var(--border);
-
-    border-radius: 15px;
-}
-
-.wallet-box-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 15px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.wallet-box-header > div:first-child {
-    display: flex;
-    flex-direction: column;
-
-    gap: 4px;
-}
-
-.wallet-box-header strong {
-    font-size: 13px;
-}
-
-.wallet-box-header small {
-    color: var(--gray-5);
-
-    font-size: 10px;
-}
-
-.accepted-total {
-    color: var(--green);
-
-    font-size: 12px;
-}
-
-.wallet-transaction {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 14px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.wallet-transaction:last-child {
-    border-bottom: 0;
-}
-
-.transaction-reason {
-    display: flex;
-    align-items: center;
-
-    gap: 10px;
-}
-
-.transaction-icon {
-    width: 36px;
-    height: 36px;
-
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--gray-2);
-
-    border-radius: 9px;
-
-    font-size: 15px;
-}
-
-.transaction-reason > div:last-child {
-    display: flex;
-    flex-direction: column;
-
-    gap: 3px;
-}
-
-.transaction-reason strong {
-    font-size: 12px;
-}
-
-.transaction-reason small {
-    color: var(--gray-5);
-
-    font-size: 10px;
-}
-
-.transaction-amount {
-    font-size: 12px;
-}
-
-
-/* =========================================================
-   INCOME = BLUE
-   ========================================================= */
-
-.transaction.income,
-.wallet-transaction.income {
-    border-right: 4px solid var(--blue);
-}
-
-.transaction.income .transaction-icon,
-.wallet-transaction.income .transaction-icon {
-    background: rgba(40,124,255,.16);
-
-    color: var(--blue);
-
-    border: 1px solid rgba(40,124,255,.35);
-}
-
-.transaction.income .transaction-amount,
-.wallet-transaction.income .transaction-amount {
-    color: var(--blue);
-}
-
-
-/* =========================================================
-   EXPENSE = RED
-   ========================================================= */
-
-.transaction.expense,
-.wallet-transaction.expense {
-    border-right: 4px solid var(--red);
-}
-
-.transaction.expense .transaction-icon,
-.wallet-transaction.expense .transaction-icon {
-    background: rgba(239,68,68,.16);
-
-    color: var(--red);
-
-    border: 1px solid rgba(239,68,68,.35);
-}
-
-.transaction.expense .transaction-amount,
-.wallet-transaction.expense .transaction-amount {
-    color: var(--red);
-}
-
-
-/* =========================================================
-   WITHDRAW = PURPLE
-   ========================================================= */
-
-.transaction.withdraw,
-.wallet-transaction.withdraw {
-    border-right: 4px solid var(--purple);
-}
-
-.transaction.withdraw .transaction-icon,
-.wallet-transaction.withdraw .transaction-icon {
-    background: rgba(168,85,247,.16);
-
-    color: var(--purple);
-
-    border: 1px solid rgba(168,85,247,.35);
-}
-
-.transaction.withdraw .transaction-amount,
-.wallet-transaction.withdraw .transaction-amount {
-    color: var(--purple);
-}
-
-
-/* =========================================================
-   PROFILE
-   ========================================================= */
-
-.profile-header {
-    padding: 27px 0;
-
-    text-align: center;
-}
-
-.profile-big-avatar {
-    width: 74px;
-    height: 74px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    margin: 0 auto 13px;
-
-    background: var(--white);
-    color: var(--black);
-
-    border-radius: 13px;
-
-    font-size: 26px;
-    font-weight: 900;
-}
-
-.profile-header h1 {
-    font-size: 22px;
-}
-
-.profile-header p {
-    margin-top: 5px;
-
-    color: var(--gray-5);
-
-    font-size: 12px;
-}
-
-.profile-box {
-    overflow: hidden;
-
-    background: var(--black-2);
-
-    border: 1px solid var(--border);
-
-    border-radius: 15px;
-}
-
-.profile-row {
-    min-height: 52px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 0 14px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.profile-row:last-child {
-    border-bottom: 0;
-}
-
-.profile-row span {
-    color: var(--gray-5);
-
-    font-size: 11px;
-}
-
-.profile-row strong {
-    font-size: 12px;
-}
-
-
-/* =========================================================
-   LINKS
-   ========================================================= */
-
-#linksContainer {
-    display: flex;
-    flex-direction: column;
-
-    gap: 9px;
-}
-
-
-/* =========================================================
-   NAV
-   ========================================================= */
-
-.bottom-nav {
-    position: fixed;
-
-    z-index: 100;
-
-    bottom: 10px;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    width: min(
-        calc(100% - 18px),
-        540px
-    );
-
-    height: 68px;
-
-    display: grid;
-
-    grid-template-columns: repeat(5, 1fr);
-
-    padding: 5px;
-
-    background: rgba(15,15,15,.97);
-
-    border: 1px solid var(--border);
-
-    border-radius: 17px;
-
-    box-shadow:
-        0 10px 35px rgba(0,0,0,.5);
-
-    backdrop-filter: blur(14px);
-}
-
-.nav-item {
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    gap: 4px;
-
-    background: transparent;
-    color: var(--gray-4);
-
-    border-radius: 12px;
-
-    font-size: 10px;
-}
-
-.nav-item span {
-    font-size: 19px;
-}
-
-.nav-item.active {
-    background: var(--white);
-    color: var(--black);
-}
-
-
-/* =========================================================
-   SCROLLBAR
-   ========================================================= */
-
-::-webkit-scrollbar {
-    width: 4px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--black);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--gray-3);
-
-    border-radius: 4px;
-}
-
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 390px) {
-
-    body {
-        font-size: 14px;
-    }
-
-    .page {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    .jg-home-header {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    .category-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .channel-type-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .ads-role-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .jg-brand h1 {
-        font-size: 29px;
-    }
-
-    .page-heading h1 {
-        font-size: 24px;
-    }
-
-    .bottom-nav {
-        width: calc(100% - 12px);
-        bottom: 6px;
-    }
-
-}
+</body>
+</html>
