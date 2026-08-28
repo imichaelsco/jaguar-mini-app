@@ -1,173 +1,141 @@
 /* =========================================================
-   JG - APP.JS
+   JG APP.JS
    ========================================================= */
+
+"use strict";
 
 
 /* =========================================================
    TELEGRAM
    ========================================================= */
 
-const tg =
-    window.Telegram &&
-    window.Telegram.WebApp
-        ? window.Telegram.WebApp
-        : null;
-
+const tg = window.Telegram?.WebApp || null;
 
 if (tg) {
     tg.ready();
     tg.expand();
+
+    try {
+        tg.setHeaderColor("#0b0f14");
+        tg.setBackgroundColor("#0b0f14");
+    } catch (error) {
+        console.warn("Telegram API:", error);
+    }
 }
 
 
 /* =========================================================
-   GLOBAL DATA
+   APP STATE
    ========================================================= */
 
-const reservation = {
+const state = {
 
-    category: "",
-    channelType: "",
-    members: 0,
-    channel: "",
-    title: "",
-    banner: "",
-    price: 0,
-    fee: 0,
-    total: 0
+    currentPage: "homePage",
+
+    wallet: 0,
+
+    category: null,
+
+    channelType: null,
+
+    memberCount: null,
+
+    selectedChannel: null,
+
+    advertisementTitle: "",
+
+    bannerLink: "",
+
+    profileSymbol: "★",
+
+    selectedAchievement: null,
+
+    activeLevel: 1,
+
+    purchasedAds: [],
+
+    channels: [
+
+        {
+            name: "Example Channel",
+            username: "@ExampleChannel",
+            type: "public"
+        },
+
+        {
+            name: "JG Channel",
+            username: "@JGChannel",
+            type: "public"
+        }
+
+    ],
+
+    ads: [
+
+        {
+            id: 1,
+            title: "تبلیغ JG",
+            category: "دیلی",
+            channel: "@ExampleChannel",
+            members: 500,
+            price: 750000,
+            status: "active"
+        },
+
+        {
+            id: 2,
+            title: "معرفی کانال",
+            category: "تکست",
+            channel: "@JGChannel",
+            members: 1000,
+            price: 1500000,
+            status: "active"
+        }
+
+    ]
 
 };
 
 
-const PRICE_PER_MEMBER = 100;
-
-
-/*
-    درآمد Doner برای هر Join کامل
-*/
-
-const DONER_EARNING_PER_JOIN = 1500;
-
-
 /* =========================================================
-   DEMO DONER ADS
-   بعداً از Backend دریافت می‌شود.
+   TELEGRAM USER
    ========================================================= */
 
-const demoDonerAds = [
+function loadTelegramUser() {
 
-    {
-        id: "DONER-001",
+    const user = tg?.initDataUnsafe?.user;
 
-        channelName: "کانال آموزش و تکنولوژی",
-
-        username: "@TechChannel",
-
-        topic: "آموزش تکنولوژی و ابزارهای کاربردی",
-
-        category: "آموزشی",
-
-        membersRequested: 500,
-
-        currentMembers: 127,
-
-        banner:
-            "https://t.me/TechChannel",
-
-        channelLink:
-            "https://t.me/TechChannel",
-
-        title:
-            "معرفی کانال آموزش تکنولوژی",
-
-        uniqueLink:
-            "https://t.me/JGBot?start=ad_DONER001",
-
-        earning:
-            DONER_EARNING_PER_JOIN,
-
-        status:
-            "آماده شرکت در تبلیغ"
-
-    },
-
-
-    {
-        id: "DONER-002",
-
-        channelName: "کانال سرگرمی روز",
-
-        username: "@FunChannel",
-
-        topic: "سرگرمی، طنز و محتوای روزانه",
-
-        category: "سرگرمی",
-
-        membersRequested: 1000,
-
-        currentMembers: 342,
-
-        banner:
-            "https://t.me/FunChannel",
-
-        channelLink:
-            "https://t.me/FunChannel",
-
-        title:
-            "عضویت در کانال سرگرمی",
-
-        uniqueLink:
-            "https://t.me/JGBot?start=ad_DONER002",
-
-        earning:
-            DONER_EARNING_PER_JOIN,
-
-        status:
-            "آماده شرکت در تبلیغ"
-
-    }
-
-];
-
-
-/* =========================================================
-   HELPERS
-   ========================================================= */
-
-function formatNumber(number) {
-
-    return Number(number || 0)
-        .toLocaleString("fa-IR");
-
-}
-
-
-function escapeHtml(value) {
-
-    return String(value || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-
-}
-
-
-function showMessage(message) {
-
-    if (
-        typeof window.showToast ===
-        "function"
-    ) {
-
-        window.showToast(message);
-
+    if (!user) {
         return;
-
     }
 
-    alert(message);
+    const firstName = user.first_name || "کاربر";
+
+    const lastName = user.last_name || "";
+
+    const fullName =
+        `${firstName} ${lastName}`.trim();
+
+    const username =
+        user.username
+            ? `@${user.username}`
+            : "بدون یوزرنیم";
+
+    const avatar =
+        firstName.charAt(0) || "ک";
+
+
+    setText("username", fullName);
+
+    setText("profileName", fullName);
+
+    setText("profileUsername", username);
+
+    setText("telegramId", user.id || "---");
+
+    setText("avatar", avatar);
+
+    setText("profileAvatar", state.profileSymbol);
 
 }
 
@@ -181,10 +149,11 @@ function openPage(pageId) {
     const pages =
         document.querySelectorAll(".page");
 
-
-    pages.forEach(function(page) {
+    pages.forEach(page => {
 
         page.classList.remove("active");
+
+        page.style.display = "";
 
     });
 
@@ -192,65 +161,18 @@ function openPage(pageId) {
     const target =
         document.getElementById(pageId);
 
-
     if (!target) {
-
-        console.warn(
-            "Page not found:",
-            pageId
-        );
-
+        console.warn("Page not found:", pageId);
         return;
-
     }
 
 
     target.classList.add("active");
 
-
-    document
-        .querySelectorAll(".nav-item")
-        .forEach(function(item) {
-
-            item.classList.remove("active");
-
-            if (
-                item.dataset.page === pageId
-            ) {
-
-                item.classList.add("active");
-
-            }
-
-        });
+    state.currentPage = pageId;
 
 
-    if (pageId === "adsPage") {
-
-        renderAdDashboard();
-
-    }
-
-
-    if (pageId === "walletPage") {
-
-        renderWallet();
-
-    }
-
-
-    if (pageId === "profilePage") {
-
-        renderProfile();
-
-    }
-
-
-    if (pageId === "linksPage") {
-
-        renderLinks();
-
-    }
+    updateBottomNavigation(pageId);
 
 
     window.scrollTo({
@@ -258,11 +180,57 @@ function openPage(pageId) {
         behavior: "smooth"
     });
 
+
+    if (pageId === "adsPage") {
+        renderAdsDashboard();
+    }
+
+    if (pageId === "walletPage") {
+        updateWallet();
+    }
+
+    if (pageId === "profilePage") {
+        updateProfile();
+    }
+
+    if (pageId === "channelsPage") {
+        renderChannels();
+    }
+
+    if (pageId === "adminPage") {
+        renderAdmin();
+    }
+
 }
 
 
 /* =========================================================
-   OWNER
+   BOTTOM NAVIGATION
+   ========================================================= */
+
+function updateBottomNavigation(pageId) {
+
+    const navItems =
+        document.querySelectorAll(".nav-item");
+
+
+    navItems.forEach(item => {
+
+        const target =
+            item.dataset.page;
+
+        item.classList.toggle(
+            "active",
+            target === pageId
+        );
+
+    });
+
+}
+
+
+/* =========================================================
+   OWNER / DONER
    ========================================================= */
 
 function openOwnerAds() {
@@ -270,24 +238,16 @@ function openOwnerAds() {
     openPage("adsPage");
 
     const owner =
-        document.getElementById(
-            "ownerAdsSection"
-        );
+        document.getElementById("ownerAdsSection");
 
     const doner =
-        document.getElementById(
-            "donerAdsSection"
-        );
+        document.getElementById("donerAdsSection");
 
+    owner?.classList.remove("hidden");
 
-    if (owner) {
-        owner.classList.remove("hidden");
-    }
+    doner?.classList.add("hidden");
 
-
-    if (doner) {
-        doner.classList.add("hidden");
-    }
+    renderAdHistory();
 
 }
 
@@ -297,202 +257,16 @@ function openDonerAds() {
     openPage("adsPage");
 
     const owner =
-        document.getElementById(
-            "ownerAdsSection"
-        );
+        document.getElementById("ownerAdsSection");
 
     const doner =
-        document.getElementById(
-            "donerAdsSection"
-        );
+        document.getElementById("donerAdsSection");
 
+    owner?.classList.add("hidden");
 
-    if (owner) {
-        owner.classList.add("hidden");
-    }
-
-
-    if (doner) {
-        doner.classList.remove("hidden");
-    }
-
+    doner?.classList.remove("hidden");
 
     renderDonerAds();
-
-}
-
-
-/* =========================================================
-   TELEGRAM USER
-   ========================================================= */
-
-function loadTelegramUser() {
-
-    let user = null;
-
-
-    if (
-        tg &&
-        tg.initDataUnsafe &&
-        tg.initDataUnsafe.user
-    ) {
-
-        user =
-            tg.initDataUnsafe.user;
-
-    }
-
-
-    if (!user) {
-
-        user = {
-
-            id: "",
-
-            first_name: "کاربر",
-
-            last_name: "",
-
-            username: ""
-
-        };
-
-    }
-
-
-    const firstName =
-        user.first_name || "کاربر";
-
-
-    const lastName =
-        user.last_name || "";
-
-
-    const fullName =
-        `${firstName} ${lastName}`.trim();
-
-
-    const username =
-        user.username
-            ? "@" + user.username
-            : "حساب تلگرام";
-
-
-    const avatarLetter =
-        firstName
-            .charAt(0)
-            .toUpperCase();
-
-
-    const usernameElement =
-        document.getElementById("username");
-
-
-    if (usernameElement) {
-
-        usernameElement.textContent =
-            firstName;
-
-    }
-
-
-    const profileName =
-        document.getElementById("profileName");
-
-
-    if (profileName) {
-
-        profileName.textContent =
-            fullName;
-
-    }
-
-
-    const profileUsername =
-        document.getElementById(
-            "profileUsername"
-        );
-
-
-    if (profileUsername) {
-
-        profileUsername.textContent =
-            username;
-
-    }
-
-
-    const telegramId =
-        document.getElementById("telegramId");
-
-
-    if (telegramId) {
-
-        telegramId.textContent =
-            user.id || "---";
-
-    }
-
-
-    const avatar =
-        document.getElementById("avatar");
-
-
-    if (avatar) {
-
-        avatar.textContent =
-            avatarLetter;
-
-    }
-
-
-    const profileAvatar =
-        document.getElementById(
-            "profileAvatar"
-        );
-
-
-    if (profileAvatar) {
-
-        profileAvatar.textContent =
-            avatarLetter;
-
-    }
-
-}
-
-
-/* =========================================================
-   STORAGE
-   ========================================================= */
-
-function getReservations() {
-
-    try {
-
-        return JSON.parse(
-            localStorage.getItem(
-                "jg_ad_reservations"
-            ) || "[]"
-        );
-
-    } catch (error) {
-
-        console.error(error);
-
-        return [];
-
-    }
-
-}
-
-
-function saveReservations(data) {
-
-    localStorage.setItem(
-        "jg_ad_reservations",
-        JSON.stringify(data)
-    );
 
 }
 
@@ -510,578 +284,135 @@ function openReservation() {
 }
 
 
+/* =========================================================
+   RESET RESERVATION
+   ========================================================= */
+
 function resetReservation() {
 
-    reservation.category = "";
-    reservation.channelType = "";
-    reservation.members = 0;
-    reservation.channel = "";
-    reservation.title = "";
-    reservation.banner = "";
-    reservation.price = 0;
-    reservation.fee = 0;
-    reservation.total = 0;
+    state.category = null;
+
+    state.channelType = null;
+
+    state.memberCount = null;
+
+    state.selectedChannel = null;
+
+    state.advertisementTitle = "";
+
+    state.bannerLink = "";
 
 
     document
-        .querySelectorAll(".reservation-step")
-        .forEach(function(step) {
-
-            step.classList.remove("active");
-
+        .querySelectorAll(".category-grid button")
+        .forEach(button => {
+            button.classList.remove("selected");
         });
 
 
-    const firstStep =
-        document.getElementById(
-            "reservationStep1"
-        );
+    document
+        .querySelectorAll(".channel-type")
+        .forEach(button => {
+            button.classList.remove("selected");
+        });
 
 
-    if (firstStep) {
+    document
+        .querySelectorAll(".member-count-grid button")
+        .forEach(button => {
+            button.classList.remove("selected");
+        });
 
-        firstStep.classList.add("active");
 
+    document
+        .querySelectorAll(".registered-channel")
+        .forEach(button => {
+            button.classList.remove("selected");
+        });
+
+
+    const custom =
+        document.getElementById("customMemberCount");
+
+    if (custom) {
+        custom.value = "";
     }
-
-
-    document
-        .querySelectorAll(
-            ".reservation-station"
-        )
-        .forEach(function(station) {
-
-            station.classList.remove(
-                "active",
-                "completed"
-            );
-
-        });
-
-
-    const station1 =
-        document.getElementById(
-            "station1"
-        );
-
-
-    if (station1) {
-
-        station1.classList.add("active");
-
-    }
-
-
-    document
-        .querySelectorAll(
-            ".category-grid button"
-        )
-        .forEach(function(button) {
-
-            button.classList.remove(
-                "selected"
-            );
-
-        });
-
-
-    document
-        .querySelectorAll(
-            ".channel-type"
-        )
-        .forEach(function(button) {
-
-            button.classList.remove(
-                "selected",
-                "public-selected",
-                "private-selected"
-            );
-
-        });
-
-
-    document
-        .querySelectorAll(
-            ".member-count-grid button"
-        )
-        .forEach(function(button) {
-
-            button.classList.remove(
-                "selected"
-            );
-
-        });
-
-
-    const customMembers =
-        document.getElementById(
-            "customMemberCount"
-        );
-
-
-    if (customMembers) {
-
-        customMembers.value = "";
-
-    }
-
-
-    document
-        .querySelectorAll(
-            ".registered-channel"
-        )
-        .forEach(function(button) {
-
-            button.classList.remove(
-                "selected"
-            );
-
-        });
 
 
     const title =
-        document.getElementById(
-            "advertisementTitle"
-        );
-
+        document.getElementById("advertisementTitle");
 
     if (title) {
-
         title.value = "";
-
     }
 
 
     const banner =
-        document.getElementById(
-            "bannerChannelLink"
-        );
-
+        document.getElementById("bannerChannelLink");
 
     if (banner) {
-
         banner.value = "";
-
     }
 
 
-    setButtonState(
-        "step1Continue",
-        false
-    );
-
-
-    setButtonState(
-        "step2Continue",
-        false
-    );
-
-
-    setButtonState(
-        "step3Continue",
-        false
-    );
+    showReservationStep(1);
 
 }
 
 
 /* =========================================================
-   BUTTON STATE
+   RESERVATION STEP
    ========================================================= */
 
-function setButtonState(id, enabled) {
-
-    const button =
-        document.getElementById(id);
-
-
-    if (!button) {
-        return;
-    }
-
-
-    button.disabled =
-        !enabled;
-
-
-    button.classList.toggle(
-        "disabled",
-        !enabled
-    );
-
-}
-
-
-/* =========================================================
-   STEP 1
-   ========================================================= */
-
-function selectCategory(button) {
-
-    if (!button) {
-        return;
-    }
-
+function showReservationStep(step) {
 
     document
-        .querySelectorAll(
-            ".category-grid button"
-        )
-        .forEach(function(item) {
+        .querySelectorAll(".reservation-step")
+        .forEach(section => {
 
-            item.classList.remove(
-                "selected"
-            );
+            section.classList.remove("active");
 
         });
 
 
-    button.classList.add("selected");
-
-
-    reservation.category =
-        button.dataset.category || "";
-
-
-    validateStep1();
-
-}
-
-
-function selectChannelType(type) {
-
-    if (
-        type !== "public" &&
-        type !== "private"
-    ) {
-        return;
-    }
-
-
-    reservation.channelType =
-        type;
-
-
-    const publicButton =
+    const target =
         document.getElementById(
-            "publicChannelType"
+            `reservationStep${step}`
         );
 
-
-    const privateButton =
-        document.getElementById(
-            "privateChannelType"
-        );
-
-
-    if (publicButton) {
-
-        publicButton.classList.remove(
-            "selected",
-            "public-selected"
-        );
-
-    }
-
-
-    if (privateButton) {
-
-        privateButton.classList.remove(
-            "selected",
-            "private-selected"
-        );
-
-    }
-
-
-    if (
-        type === "public" &&
-        publicButton
-    ) {
-
-        publicButton.classList.add(
-            "selected",
-            "public-selected"
-        );
-
-    }
-
-
-    if (
-        type === "private" &&
-        privateButton
-    ) {
-
-        privateButton.classList.add(
-            "selected",
-            "private-selected"
-        );
-
-    }
-
-
-    validateStep1();
-
-}
-
-
-function selectMemberCount(count, button) {
-
-    count = Number(count);
-
-
-    if (
-        !Number.isFinite(count) ||
-        count < 100
-    ) {
-        return;
-    }
+    target?.classList.add("active");
 
 
     document
-        .querySelectorAll(
-            ".member-count-grid button"
-        )
-        .forEach(function(item) {
+        .querySelectorAll(".reservation-station")
+        .forEach((station, index) => {
 
-            item.classList.remove(
-                "selected"
+            station.classList.toggle(
+                "active",
+                index < step
             );
 
         });
 
 
-    if (button) {
-
-        button.classList.add(
-            "selected"
-        );
-
+    if (step === 4) {
+        updateReservationSummary();
     }
-
-
-    const custom =
-        document.getElementById(
-            "customMemberCount"
-        );
-
-
-    if (custom) {
-
-        custom.value = "";
-
-    }
-
-
-    reservation.members =
-        Math.floor(count);
-
-
-    validateStep1();
 
 }
 
-
-function selectCustomMemberCount() {
-
-    document
-        .querySelectorAll(
-            ".member-count-grid button"
-        )
-        .forEach(function(button) {
-
-            button.classList.remove(
-                "selected"
-            );
-
-        });
-
-
-    const input =
-        document.getElementById(
-            "customMemberCount"
-        );
-
-
-    if (!input) {
-        return;
-    }
-
-
-    const value =
-        Number(input.value);
-
-
-    if (
-        Number.isFinite(value) &&
-        value >= 100
-    ) {
-
-        reservation.members =
-            Math.floor(value);
-
-    } else {
-
-        reservation.members = 0;
-
-    }
-
-
-    validateStep1();
-
-}
-
-
-function validateStep1() {
-
-    const valid =
-
-        reservation.category.length > 0 &&
-
-        (
-            reservation.channelType === "public" ||
-            reservation.channelType === "private"
-        ) &&
-
-        reservation.members >= 100;
-
-
-    setButtonState(
-        "step1Continue",
-        valid
-    );
-
-
-    return valid;
-
-}
-
-
-/* =========================================================
-   STEP 2
-   ========================================================= */
-
-function selectRegisteredChannel(
-    button,
-    channelName
-) {
-
-    if (!button) {
-        return;
-    }
-
-
-    document
-        .querySelectorAll(
-            ".registered-channel"
-        )
-        .forEach(function(item) {
-
-            item.classList.remove(
-                "selected"
-            );
-
-        });
-
-
-    button.classList.add("selected");
-
-
-    reservation.channel =
-        String(channelName || "");
-
-
-    setButtonState(
-        "step2Continue",
-        reservation.channel.length > 0
-    );
-
-}
-
-
-function addNewChannel() {
-
-    const channel =
-        prompt(
-            "لینک کانال تلگرام را وارد کنید:"
-        );
-
-
-    if (!channel) {
-        return;
-    }
-
-
-    const clean =
-        channel.trim();
-
-
-    if (!isValidTelegramLink(clean)) {
-
-        showMessage(
-            "لینک وارد شده معتبر نیست."
-        );
-
-        return;
-
-    }
-
-
-    document
-        .querySelectorAll(
-            ".registered-channel"
-        )
-        .forEach(function(item) {
-
-            item.classList.remove(
-                "selected"
-            );
-
-        });
-
-
-    reservation.channel =
-        clean;
-
-
-    setButtonState(
-        "step2Continue",
-        true
-    );
-
-}
-
-
-function isValidTelegramLink(value) {
-
-    const pattern =
-        /^https?:\/\/t\.me\/[A-Za-z0-9_]{4,}$/;
-
-
-    return pattern.test(value);
-
-}
-
-
-/* =========================================================
-   STEP NAVIGATION
-   ========================================================= */
 
 function nextReservationStep(step) {
 
-    step = Number(step);
-
-
     if (step === 2) {
 
-        if (!validateStep1()) {
-
-            showMessage(
-                "لطفاً دسته‌بندی، نوع کانال و تعداد ممبر را انتخاب کنید."
-            );
-
+        if (
+            !state.category ||
+            !state.channelType ||
+            !state.memberCount
+        ) {
+            toast("لطفاً تمام گزینه‌های مرحله اول را انتخاب کنید.");
             return;
-
         }
 
     }
@@ -1089,14 +420,9 @@ function nextReservationStep(step) {
 
     if (step === 3) {
 
-        if (!reservation.channel) {
-
-            showMessage(
-                "لطفاً یک کانال انتخاب کنید."
-            );
-
+        if (!state.selectedChannel) {
+            toast("لطفاً یک کانال انتخاب کنید.");
             return;
-
         }
 
     }
@@ -1111,157 +437,387 @@ function nextReservationStep(step) {
     }
 
 
+    showReservationStep(step);
+
+}
+
+
+/* =========================================================
+   CATEGORY
+   ========================================================= */
+
+function selectCategory(button) {
+
     document
-        .querySelectorAll(
-            ".reservation-step"
-        )
-        .forEach(function(item) {
-
-            item.classList.remove(
-                "active"
-            );
-
+        .querySelectorAll(".category-grid button")
+        .forEach(item => {
+            item.classList.remove("selected");
         });
 
 
-    const target =
-        document.getElementById(
-            "reservationStep" + step
-        );
+    button.classList.add("selected");
 
 
-    if (!target) {
+    state.category =
+        button.dataset.category;
+
+
+    validateStep1();
+
+}
+
+
+/* =========================================================
+   CHANNEL TYPE
+   ========================================================= */
+
+function selectChannelType(type) {
+
+    state.channelType = type;
+
+
+    const publicButton =
+        document.getElementById("publicChannelType");
+
+    const privateButton =
+        document.getElementById("privateChannelType");
+
+
+    publicButton?.classList.toggle(
+        "selected",
+        type === "public"
+    );
+
+    privateButton?.classList.toggle(
+        "selected",
+        type === "private"
+    );
+
+
+    validateStep1();
+
+}
+
+
+/* =========================================================
+   MEMBER COUNT
+   ========================================================= */
+
+function selectMemberCount(count, button) {
+
+    state.memberCount = Number(count);
+
+
+    document
+        .querySelectorAll(".member-count-grid button")
+        .forEach(item => {
+            item.classList.remove("selected");
+        });
+
+
+    button?.classList.add("selected");
+
+
+    const custom =
+        document.getElementById("customMemberCount");
+
+    if (custom) {
+        custom.value = "";
+    }
+
+
+    validateStep1();
+
+}
+
+
+function selectCustomMemberCount() {
+
+    const input =
+        document.getElementById("customMemberCount");
+
+    if (!input) {
         return;
     }
 
 
-    target.classList.add("active");
+    const value =
+        Number(input.value);
 
 
-    document
-        .querySelectorAll(
-            ".reservation-station"
-        )
-        .forEach(function(station) {
+    if (value >= 100) {
 
-            const number =
-                Number(
-                    station.id.replace(
-                        "station",
-                        ""
-                    )
-                );
+        state.memberCount = value;
 
 
-            station.classList.remove(
-                "active"
-            );
+        document
+            .querySelectorAll(".member-count-grid button")
+            .forEach(item => {
+                item.classList.remove("selected");
+            });
 
+    } else {
 
-            if (number < step) {
-
-                station.classList.add(
-                    "completed"
-                );
-
-            } else {
-
-                station.classList.remove(
-                    "completed"
-                );
-
-            }
-
-
-            if (number === step) {
-
-                station.classList.add(
-                    "active"
-                );
-
-            }
-
-        });
-
-
-    if (step === 4) {
-
-        calculateReservation();
-
-        renderReservationSummary();
+        state.memberCount = null;
 
     }
 
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    validateStep1();
+
+}
+
+
+/* =========================================================
+   VALIDATE STEP 1
+   ========================================================= */
+
+function validateStep1() {
+
+    const valid =
+        Boolean(
+            state.category &&
+            state.channelType &&
+            state.memberCount &&
+            state.memberCount >= 100
+        );
+
+
+    const button =
+        document.getElementById("step1Continue");
+
+    if (!button) {
+        return;
+    }
+
+
+    button.disabled = !valid;
+
+    button.classList.toggle(
+        "disabled",
+        !valid
+    );
+
+}
+
+
+/* =========================================================
+   REGISTERED CHANNEL
+   ========================================================= */
+
+function selectRegisteredChannel(button, username) {
+
+    document
+        .querySelectorAll(".registered-channel")
+        .forEach(item => {
+            item.classList.remove("selected");
+        });
+
+
+    button.classList.add("selected");
+
+
+    state.selectedChannel = username;
+
+
+    const continueButton =
+        document.getElementById("step2Continue");
+
+
+    if (continueButton) {
+
+        continueButton.disabled = false;
+
+        continueButton.classList.remove(
+            "disabled"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   ADD CHANNEL
+   ========================================================= */
+
+function addNewChannel() {
+
+    const name =
+        prompt("نام کانال را وارد کنید:");
+
+    if (!name) {
+        return;
+    }
+
+
+    const username =
+        prompt("یوزرنیم کانال را وارد کنید، مثال: @MyChannel");
+
+    if (!username) {
+        return;
+    }
+
+
+    const normalizedUsername =
+        username.startsWith("@")
+            ? username
+            : `@${username}`;
+
+
+    const channel = {
+
+        name: name.trim(),
+
+        username:
+            normalizedUsername.trim(),
+
+        type: "public"
+
+    };
+
+
+    state.channels.push(channel);
+
+
+    renderChannels();
+
+
+    toast("کانال با موفقیت اضافه شد.");
+
+}
+
+
+/* =========================================================
+   RENDER CHANNELS
+   ========================================================= */
+
+function renderChannels() {
+
+    const container =
+        document.getElementById("channelsContainer");
+
+    if (!container) {
+        return;
+    }
+
+
+    container.innerHTML = "";
+
+
+    state.channels.forEach(channel => {
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "channel-list-item";
+
+
+        const avatar =
+            document.createElement("div");
+
+        avatar.className =
+            "registered-channel-avatar";
+
+        avatar.textContent =
+            channel.name.charAt(0);
+
+
+        const info =
+            document.createElement("div");
+
+
+        const name =
+            document.createElement("strong");
+
+        name.textContent =
+            channel.name;
+
+
+        const username =
+            document.createElement("small");
+
+        username.textContent =
+            channel.username;
+
+
+        info.appendChild(name);
+
+        info.appendChild(username);
+
+
+        const type =
+            document.createElement("b");
+
+        type.textContent =
+            channel.type === "public"
+                ? "پابلیک"
+                : "پرایوت";
+
+
+        item.appendChild(avatar);
+
+        item.appendChild(info);
+
+        item.appendChild(type);
+
+
+        container.appendChild(item);
+
     });
 
 }
 
 
 /* =========================================================
-   STEP 3
+   STEP 3 VALIDATION
    ========================================================= */
 
 function validateReservationStep3() {
 
-    const titleElement =
-        document.getElementById(
-            "advertisementTitle"
-        );
+    const titleInput =
+        document.getElementById("advertisementTitle");
 
+    const bannerInput =
+        document.getElementById("bannerChannelLink");
 
-    const bannerElement =
-        document.getElementById(
-            "bannerChannelLink"
-        );
-
-
-    if (
-        !titleElement ||
-        !bannerElement
-    ) {
-
+    if (!titleInput || !bannerInput) {
         return false;
-
     }
 
 
     const title =
-        titleElement.value.trim();
-
+        titleInput.value.trim();
 
     const banner =
-        bannerElement.value.trim();
-
-
-    const titleValid =
-        title.length > 8;
-
-
-    const bannerValid =
-        isValidTelegramLink(banner);
-
-
-    reservation.title =
-        title;
-
-
-    reservation.banner =
-        banner;
+        bannerInput.value.trim();
 
 
     const valid =
-        titleValid &&
-        bannerValid;
+        title.length >= 3 &&
+        isValidUrl(banner);
 
 
-    setButtonState(
-        "step3Continue",
-        valid
-    );
+    const button =
+        document.getElementById("step3Continue");
+
+
+    if (button) {
+
+        button.disabled = !valid;
+
+        button.classList.toggle(
+            "disabled",
+            !valid
+        );
+
+    }
+
+
+    state.advertisementTitle = title;
+
+    state.bannerLink = banner;
 
 
     return valid;
@@ -1270,25 +826,66 @@ function validateReservationStep3() {
 
 
 /* =========================================================
-   PRICE
+   URL VALIDATION
    ========================================================= */
 
-function calculateReservation() {
+function isValidUrl(value) {
 
-    reservation.price =
-        reservation.members *
-        PRICE_PER_MEMBER;
+    try {
 
+        const url =
+            new URL(value);
 
-    reservation.fee =
-        Math.round(
-            reservation.price * 0.05
+        return (
+            url.protocol === "http:" ||
+            url.protocol === "https:"
         );
 
+    } catch {
 
-    reservation.total =
-        reservation.price +
-        reservation.fee;
+        return false;
+
+    }
+
+}
+
+
+/* =========================================================
+   RESERVATION PRICE
+   ========================================================= */
+
+function calculateAdPrice() {
+
+    const members =
+        Number(state.memberCount || 0);
+
+
+    /*
+       قیمت نمونه:
+       هر ممبر 1500 تومان
+    */
+
+    const price =
+        members * 1500;
+
+
+    const fee =
+        Math.round(price * 0.05);
+
+
+    const total =
+        price + fee;
+
+
+    return {
+
+        price,
+
+        fee,
+
+        total
+
+    };
 
 }
 
@@ -1297,156 +894,87 @@ function calculateReservation() {
    SUMMARY
    ========================================================= */
 
-function renderReservationSummary() {
+function updateReservationSummary() {
 
-    const elements = {
-
-        channel:
-            document.getElementById(
-                "summaryChannel"
-            ),
-
-        category:
-            document.getElementById(
-                "summaryCategory"
-            ),
-
-        members:
-            document.getElementById(
-                "summaryMembers"
-            ),
-
-        channelType:
-            document.getElementById(
-                "summaryChannelType"
-            ),
-
-        title:
-            document.getElementById(
-                "summaryTitle"
-            ),
-
-        banner:
-            document.getElementById(
-                "summaryBanner"
-            ),
-
-        price:
-            document.getElementById(
-                "summaryPrice"
-            ),
-
-        fee:
-            document.getElementById(
-                "summaryFee"
-            ),
-
-        total:
-            document.getElementById(
-                "summaryTotal"
-            )
-
-    };
+    const prices =
+        calculateAdPrice();
 
 
-    if (elements.channel) {
-
-        elements.channel.textContent =
-            reservation.channel;
-
-    }
+    setText(
+        "summaryChannel",
+        state.selectedChannel || "-"
+    );
 
 
-    if (elements.category) {
-
-        elements.category.textContent =
-            reservation.category;
-
-    }
+    setText(
+        "summaryCategory",
+        state.category || "-"
+    );
 
 
-    if (elements.members) {
-
-        elements.members.textContent =
-            formatNumber(
-                reservation.members
-            );
-
-    }
+    setText(
+        "summaryMembers",
+        formatNumber(state.memberCount)
+    );
 
 
-    if (elements.channelType) {
-
-        elements.channelType.textContent =
-            reservation.channelType ===
-            "public"
-                ? "پابلیک"
-                : "پرایوت";
-
-    }
+    setText(
+        "summaryChannelType",
+        state.channelType === "public"
+            ? "پابلیک"
+            : "پرایوت"
+    );
 
 
-    if (elements.title) {
-
-        elements.title.textContent =
-            reservation.title;
-
-    }
+    setText(
+        "summaryTitle",
+        state.advertisementTitle || "-"
+    );
 
 
-    if (elements.banner) {
-
-        elements.banner.textContent =
-            reservation.banner;
-
-    }
+    setText(
+        "summaryBanner",
+        state.bannerLink || "-"
+    );
 
 
-    if (elements.price) {
-
-        elements.price.textContent =
-            formatNumber(
-                reservation.price
-            ) +
-            " تومان";
-
-    }
+    setText(
+        "summaryPrice",
+        `${formatNumber(prices.price)} تومان`
+    );
 
 
-    if (elements.fee) {
-
-        elements.fee.textContent =
-            formatNumber(
-                reservation.fee
-            ) +
-            " تومان";
-
-    }
+    setText(
+        "summaryFee",
+        `${formatNumber(prices.fee)} تومان`
+    );
 
 
-    if (elements.total) {
-
-        elements.total.textContent =
-            formatNumber(
-                reservation.total
-            ) +
-            " تومان";
-
-    }
+    setText(
+        "summaryTotal",
+        `${formatNumber(prices.total)} تومان`
+    );
 
 }
 
 
 /* =========================================================
-   SUBMIT
+   SUBMIT RESERVATION
    ========================================================= */
 
 function submitReservation() {
 
-    if (!validateStep1()) {
+    if (
+        !state.category ||
+        !state.channelType ||
+        !state.memberCount ||
+        !state.selectedChannel ||
+        !state.advertisementTitle ||
+        !state.bannerLink
+    ) {
 
-        showMessage(
-            "اطلاعات مرحله اول کامل نیست."
+        toast(
+            "اطلاعات رزرو کامل نیست."
         );
 
         return;
@@ -1454,10 +982,14 @@ function submitReservation() {
     }
 
 
-    if (!reservation.channel) {
+    const prices =
+        calculateAdPrice();
 
-        showMessage(
-            "کانال تبلیغ انتخاب نشده است."
+
+    if (state.wallet < prices.total) {
+
+        toast(
+            "موجودی کیف پول برای این رزرو کافی نیست."
         );
 
         return;
@@ -1465,126 +997,65 @@ function submitReservation() {
     }
 
 
-    if (!validateReservationStep3()) {
-
-        showMessage(
-            "عنوان یا لینک تبلیغ صحیح نیست."
-        );
-
-        return;
-
-    }
+    state.wallet -= prices.total;
 
 
-    calculateReservation();
+    const ad = {
 
-
-    const reservationItem = {
-
-        id:
-            "AD-" +
-            Date.now(),
-
-        channel:
-            reservation.channel,
-
-        category:
-            reservation.category,
-
-        members:
-            reservation.members,
-
-        channelType:
-            reservation.channelType,
+        id: Date.now(),
 
         title:
-            reservation.title,
+            state.advertisementTitle,
 
-        banner:
-            reservation.banner,
+        category:
+            state.category,
+
+        channel:
+            state.selectedChannel,
+
+        members:
+            state.memberCount,
 
         price:
-            reservation.price,
-
-        fee:
-            reservation.fee,
-
-        total:
-            reservation.total,
+            prices.total,
 
         status:
-            "در انتظار بررسی",
+            "pending",
 
-        date:
-            new Date().toLocaleDateString(
-                "fa-IR"
-            ),
+        banner:
+            state.bannerLink,
 
-        timestamp:
-            Date.now()
+        createdAt:
+            new Date().toISOString()
 
     };
 
 
-    const history =
-        getReservations();
+    state.purchasedAds.push(ad);
 
 
-    history.unshift(
-        reservationItem
-    );
+    saveState();
 
 
-    saveReservations(
-        history
-    );
+    updateWallet();
+
+    renderAdsDashboard();
+
+    renderAdHistory();
 
 
-    renderAdDashboard();
-
-    renderProfile();
-
-
-    sendReservationToBackend(
-        reservationItem
-    );
-
-
-    showMessage(
+    toast(
         "رزرو تبلیغ با موفقیت ثبت شد."
     );
 
 
-    openOwnerAds();
+    setTimeout(() => {
 
-}
+        openPage("adsPage");
 
+        openOwnerAds();
 
-/* =========================================================
-   BACKEND
-   ========================================================= */
-
-async function sendReservationToBackend(data) {
-
-    /*
-        اینجا API واقعی Backend قرار می‌گیرد.
-
-        مثال:
-
-        await fetch("/api/reservations", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
-        });
-    */
-
-
-    console.log(
-        "JG Reservation:",
-        data
-    );
+    }, 500);
 
 }
 
@@ -1593,91 +1064,59 @@ async function sendReservationToBackend(data) {
    ADS DASHBOARD
    ========================================================= */
 
-function renderAdDashboard() {
+function renderAdsDashboard() {
 
-    const history =
-        getReservations();
-
-
-    const active =
-        history.filter(
-            function(item) {
-
-                return (
-                    item.status ===
-                    "فعال"
-                );
-
-            }
+    const activeAds =
+        state.ads.filter(
+            ad => ad.status === "active"
         ).length;
 
 
-    const purchased =
-        history.length;
+    const purchasedAds =
+        state.purchasedAds.length;
 
 
     const orderedMembers =
-        history.reduce(
-            function(total, item) {
-
-                return (
-                    total +
-                    Number(
-                        item.members || 0
-                    )
-                );
-
-            },
+        state.purchasedAds.reduce(
+            (total, ad) =>
+                total + Number(ad.members || 0),
             0
         );
 
 
-    const activeElement =
-        document.getElementById(
-            "activeAdsCount"
-        );
+    setText(
+        "activeAdsCount",
+        formatNumber(activeAds)
+    );
 
 
-    if (activeElement) {
-
-        activeElement.textContent =
-            formatNumber(active);
-
-    }
+    setText(
+        "purchasedAdsCount",
+        formatNumber(purchasedAds)
+    );
 
 
-    const purchasedElement =
-        document.getElementById(
-            "purchasedAdsCount"
-        );
+    setText(
+        "orderedMembersCount",
+        formatNumber(orderedMembers)
+    );
 
 
-    if (purchasedElement) {
-
-        purchasedElement.textContent =
-            formatNumber(purchased);
-
-    }
+    setText(
+        "profilePurchasedAds",
+        formatNumber(purchasedAds)
+    );
 
 
-    const membersElement =
-        document.getElementById(
-            "orderedMembersCount"
-        );
+    setText(
+        "memberCount",
+        formatNumber(orderedMembers)
+    );
 
 
-    if (membersElement) {
-
-        membersElement.textContent =
-            formatNumber(
-                orderedMembers
-            );
-
-    }
-
-
-    renderAdHistory(
-        history
+    setText(
+        "campaignCount",
+        formatNumber(activeAds)
     );
 
 }
@@ -1687,42 +1126,25 @@ function renderAdDashboard() {
    AD HISTORY
    ========================================================= */
 
-function renderAdHistory(history) {
+function renderAdHistory() {
 
     const container =
-        document.getElementById(
-            "adHistory"
-        );
-
+        document.getElementById("adHistory");
 
     if (!container) {
         return;
     }
 
 
-    if (
-        !history ||
-        history.length === 0
-    ) {
+    container.innerHTML = "";
+
+
+    if (!state.purchasedAds.length) {
 
         container.innerHTML = `
-
-            <div class="ad-empty">
-
-                <div>
-                    ◌
-                </div>
-
-                <strong>
-                    هنوز تبلیغی ثبت نکرده‌ای
-                </strong>
-
-                <small>
-                    اولین تبلیغ خودت را رزرو کن.
-                </small>
-
+            <div class="empty-state">
+                هنوز تبلیغی ثبت نکرده‌اید.
             </div>
-
         `;
 
         return;
@@ -1730,122 +1152,50 @@ function renderAdHistory(history) {
     }
 
 
-    container.innerHTML = "";
+    state.purchasedAds
+        .slice()
+        .reverse()
+        .forEach(ad => {
+
+            const item =
+                document.createElement("div");
+
+            item.className =
+                "ad-history-item";
 
 
-    history.forEach(function(item) {
-
-        const card =
-            document.createElement("div");
-
-
-        card.className =
-            "ad-history-card";
-
-
-        card.innerHTML = `
-
-            <div class="ad-history-top">
+            item.innerHTML = `
 
                 <div>
 
                     <strong>
-                        ${escapeHtml(item.title)}
+                        ${escapeHTML(ad.title)}
                     </strong>
 
                     <small>
-                        ${escapeHtml(item.channel)}
+                        ${escapeHTML(ad.channel)}
                     </small>
 
                 </div>
-
-                <span>
-                    ${escapeHtml(item.status)}
-                </span>
-
-            </div>
-
-
-            <div class="ad-history-info">
 
                 <div>
 
-                    <small>
-                        دسته‌بندی
-                    </small>
+                    <b>
+                        ${formatNumber(ad.members)} ممبر
+                    </b>
 
-                    <strong>
-                        ${escapeHtml(item.category)}
-                    </strong>
+                    <small>
+                        ${formatNumber(ad.price)} تومان
+                    </small>
 
                 </div>
 
-
-                <div>
-
-                    <small>
-                        ممبر خواسته شده
-                    </small>
-
-                    <strong>
-                        ${formatNumber(item.members)}
-                    </strong>
-
-                </div>
+            `;
 
 
-                <div>
+            container.appendChild(item);
 
-                    <small>
-                        نوع
-                    </small>
-
-                    <strong>
-                        ${
-                            item.channelType ===
-                            "public"
-                                ? "پابلیک"
-                                : "پرایوت"
-                        }
-                    </strong>
-
-                </div>
-
-
-                <div>
-
-                    <small>
-                        تاریخ
-                    </small>
-
-                    <strong>
-                        ${escapeHtml(item.date)}
-                    </strong>
-
-                </div>
-
-
-                <div>
-
-                    <small>
-                        مبلغ
-                    </small>
-
-                    <strong>
-                        ${formatNumber(item.total)}
-                        تومان
-                    </strong>
-
-                </div>
-
-            </div>
-
-        `;
-
-
-        container.appendChild(card);
-
-    });
+        });
 
 }
 
@@ -1857,10 +1207,7 @@ function renderAdHistory(history) {
 function renderDonerAds() {
 
     const container =
-        document.getElementById(
-            "donerAdsList"
-        );
-
+        document.getElementById("donerAdsList");
 
     if (!container) {
         return;
@@ -1870,122 +1217,49 @@ function renderDonerAds() {
     container.innerHTML = "";
 
 
-    if (demoDonerAds.length === 0) {
+    state.ads
+        .filter(ad => ad.status === "active")
+        .forEach(ad => {
 
-        container.innerHTML = `
+            const button =
+                document.createElement("button");
 
-            <div class="ad-empty">
+            button.type = "button";
+
+            button.className =
+                "doner-ad-item";
+
+
+            button.innerHTML = `
 
                 <div>
-                    ◌
-                </div>
-
-                <strong>
-                    فعلاً تبلیغی برای شرکت وجود ندارد
-                </strong>
-
-                <small>
-                    بعداً دوباره بررسی کنید.
-                </small>
-
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    demoDonerAds.forEach(function(ad) {
-
-        const card =
-            document.createElement("div");
-
-
-        card.className =
-            "doner-ad-card";
-
-
-        const initial =
-            ad.channelName
-                .charAt(0)
-                .toUpperCase();
-
-
-        card.innerHTML = `
-
-            <div class="doner-ad-header">
-
-                <div class="doner-channel-avatar">
-                    ${escapeHtml(initial)}
-                </div>
-
-
-                <div class="doner-ad-main">
 
                     <strong>
-                        ${escapeHtml(ad.channelName)}
+                        ${escapeHTML(ad.title)}
                     </strong>
 
                     <small>
-                        ${escapeHtml(ad.username)}
+                        ${escapeHTML(ad.channel)}
                     </small>
 
                 </div>
 
+                <span>
+                    +${formatNumber(ad.members * 1500)} تومان
+                </span>
 
-                <div class="doner-ad-price">
-                    +${formatNumber(ad.earning)}
-                    تومان
-                </div>
-
-            </div>
+            `;
 
 
-            <div class="doner-ad-info">
-
-                <div class="doner-ad-info-box">
-
-                    <span>
-                        موضوع
-                    </span>
-
-                    <strong>
-                        ${escapeHtml(ad.topic)}
-                    </strong>
-
-                </div>
+            button.addEventListener(
+                "click",
+                () => openDonerDetail(ad.id)
+            );
 
 
-                <div class="doner-ad-info-box">
+            container.appendChild(button);
 
-                    <span>
-                        ممبر خواسته شده
-                    </span>
-
-                    <strong>
-                        ${formatNumber(ad.membersRequested)}
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <button
-                class="doner-join-button"
-                onclick="openDonerDetail('${escapeHtml(ad.id)}')"
-            >
-                شرکت
-            </button>
-
-        `;
-
-
-        container.appendChild(card);
-
-    });
+        });
 
 }
 
@@ -1994,286 +1268,64 @@ function renderDonerAds() {
    DONER DETAIL
    ========================================================= */
 
-function getDonerAd(id) {
-
-    return demoDonerAds.find(
-        function(ad) {
-
-            return ad.id === id;
-
-        }
-    );
-
-}
-
-
 function openDonerDetail(id) {
 
     const ad =
-        getDonerAd(id);
+        state.ads.find(
+            item => item.id === id
+        );
 
 
     if (!ad) {
-
-        showMessage(
-            "تبلیغ پیدا نشد."
-        );
-
         return;
-
     }
 
 
-    renderDonerDetail(ad);
+    openPage("donerDetailPage");
 
-
-    openPage(
-        "donerDetailPage"
-    );
-
-}
-
-
-function renderDonerDetail(ad) {
 
     const container =
-        document.getElementById(
-            "donerDetail"
-        );
-
+        document.getElementById("donerDetail");
 
     if (!container) {
         return;
     }
 
 
-    const initial =
-        ad.channelName
-            .charAt(0)
-            .toUpperCase();
-
-
     container.innerHTML = `
 
         <div class="doner-detail-card">
 
-            <div class="doner-detail-head">
-
-                <div class="doner-detail-avatar">
-                    ${escapeHtml(initial)}
-                </div>
-
-                <div>
-
-                    <strong>
-                        ${escapeHtml(ad.channelName)}
-                    </strong>
-
-                    <small>
-                        ${escapeHtml(ad.username)}
-                    </small>
-
-                </div>
-
-            </div>
-
-
-            <div class="doner-detail-body">
-
-                <div class="doner-info-row">
-
-                    <span>
-                        موضوع
-                    </span>
-
-                    <strong>
-                        ${escapeHtml(ad.topic)}
-                    </strong>
-
-                </div>
-
-
-                <div class="doner-info-row">
-
-                    <span>
-                        دسته‌بندی
-                    </span>
-
-                    <strong>
-                        ${escapeHtml(ad.category)}
-                    </strong>
-
-                </div>
-
-
-                <div class="doner-info-row">
-
-                    <span>
-                        ممبر خواسته شده
-                    </span>
-
-                    <strong>
-                        ${formatNumber(ad.membersRequested)}
-                    </strong>
-
-                </div>
-
-
-                <div class="doner-info-row">
-
-                    <span>
-                        لینک کانال
-                    </span>
-
-                    <strong>
-                        ${escapeHtml(ad.channelLink)}
-                    </strong>
-
-                </div>
-
-
-                <div class="doner-info-row">
-
-                    <span>
-                        لینک بنر
-                    </span>
-
-                    <strong>
-                        ${escapeHtml(ad.banner)}
-                    </strong>
-
-                </div>
-
-
-                <div class="doner-info-row">
-
-                    <span>
-                        عنوان تبلیغ
-                    </span>
-
-                    <strong>
-                        ${escapeHtml(ad.title)}
-                    </strong>
-
-                </div>
-
-
-                <div class="doner-earning">
-
-                    <span>
-                        درآمد هر Join کامل
-                    </span>
-
-                    <strong>
-                        ${formatNumber(ad.earning)}
-                        تومان
-                    </strong>
-
-                </div>
-
-
-                <div class="doner-checklist">
-
-                    <div class="doner-check-item done">
-
-                        <div class="check-icon">
-                            ✓
-                        </div>
-
-                        <strong>
-                            Join
-                        </strong>
-
-                        <small>
-                            انجام شد
-                        </small>
-
-                    </div>
-
-
-                    <div class="doner-check-item">
-
-                        <div class="check-icon">
-                            ✓
-                        </div>
-
-                        <strong>
-                            Left
-                        </strong>
-
-                        <small>
-                            بررسی
-                        </small>
-
-                    </div>
-
-
-                    <div class="doner-check-item">
-
-                        <div class="check-icon">
-                            ✓
-                        </div>
-
-                        <strong>
-                            Join کامل
-                        </strong>
-
-                        <small>
-                            تایید سیستم
-                        </small>
-
-                    </div>
-
-
-                    <div class="doner-check-item">
-
-                        <div class="check-icon">
-                            ✓
-                        </div>
-
-                        <strong>
-                            درآمد
-                        </strong>
-
-                        <small>
-                            +${formatNumber(ad.earning)}
-                            تومان
-                        </small>
-
-                    </div>
-
-                </div>
-
-
-                <div class="unique-link-box">
-
-                    <span>
-                        لینک اختصاصی شرکت در تبلیغ
-                    </span>
-
-
-                    <div class="unique-link-row">
-
-                        <input
-                            id="uniqueAdLink"
-                            class="unique-link-input"
-                            value="${escapeHtml(ad.uniqueLink)}"
-                            readonly
-                        >
-
-
-                        <button
-                            class="copy-link-button"
-                            onclick="copyUniqueLink()"
-                        >
-                            کپی
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
+            <span>
+                ${escapeHTML(ad.category)}
+            </span>
+
+            <h2>
+                ${escapeHTML(ad.title)}
+            </h2>
+
+            <p>
+                کانال:
+                ${escapeHTML(ad.channel)}
+            </p>
+
+            <p>
+                تعداد ممبر:
+                ${formatNumber(ad.members)}
+            </p>
+
+            <strong>
+                درآمد هر Join:
+                ۱٬۵۰۰ تومان
+            </strong>
+
+            <button
+                type="button"
+                class="reservation-submit"
+                onclick="joinDonerAd(${ad.id})"
+            >
+                دریافت لینک و شرکت
+            </button>
 
         </div>
 
@@ -2283,47 +1335,36 @@ function renderDonerDetail(ad) {
 
 
 /* =========================================================
-   COPY UNIQUE LINK
+   DONER JOIN
    ========================================================= */
 
-async function copyUniqueLink() {
+function joinDonerAd(id) {
 
-    const input =
-        document.getElementById(
-            "uniqueAdLink"
+    const ad =
+        state.ads.find(
+            item => item.id === id
         );
 
 
-    if (!input) {
+    if (!ad) {
         return;
     }
 
 
-    try {
-
-        await navigator.clipboard.writeText(
-            input.value
-        );
+    const income = 1500;
 
 
-        showMessage(
-            "لینک اختصاصی کپی شد."
-        );
-
-    } catch (error) {
-
-        input.select();
-
-        document.execCommand(
-            "copy"
-        );
+    state.wallet += income;
 
 
-        showMessage(
-            "لینک کپی شد."
-        );
+    saveState();
 
-    }
+    updateWallet();
+
+
+    toast(
+        `Join ثبت شد و ${formatNumber(income)} تومان به کیف پول اضافه شد.`
+    );
 
 }
 
@@ -2332,96 +1373,37 @@ async function copyUniqueLink() {
    WALLET
    ========================================================= */
 
-function getWalletBalance() {
+function updateWallet() {
 
-    const value =
-        localStorage.getItem(
-            "jg_wallet_balance"
-        );
+    setText(
+        "walletBalance",
+        formatNumber(state.wallet)
+    );
 
 
-    return Number(
-        value || 0
+    setText(
+        "topWalletBalance",
+        formatNumber(state.wallet)
+    );
+
+
+    setText(
+        "acceptedIncome",
+        `+${formatNumber(state.wallet)}`
     );
 
 }
 
 
-function setWalletBalance(amount) {
-
-    localStorage.setItem(
-        "jg_wallet_balance",
-        String(
-            Math.max(
-                0,
-                Number(amount || 0)
-            )
-        )
-    );
-
-}
-
-
-function renderWallet() {
-
-    const balance =
-        getWalletBalance();
-
-
-    const wallet =
-        document.getElementById(
-            "walletBalance"
-        );
-
-
-    if (wallet) {
-
-        wallet.textContent =
-            formatNumber(balance);
-
-    }
-
-
-    const topWallet =
-        document.getElementById(
-            "topWalletBalance"
-        );
-
-
-    if (topWallet) {
-
-        topWallet.textContent =
-            formatNumber(balance);
-
-    }
-
-
-    const accepted =
-        document.getElementById(
-            "acceptedIncome"
-        );
-
-
-    if (accepted) {
-
-        accepted.textContent =
-            "+" +
-            formatNumber(balance);
-
-    }
-
-}
-
+/* =========================================================
+   WITHDRAW
+   ========================================================= */
 
 function withdraw() {
 
-    const balance =
-        getWalletBalance();
+    if (state.wallet <= 0) {
 
-
-    if (balance <= 0) {
-
-        showMessage(
+        toast(
             "موجودی قابل برداشت ندارید."
         );
 
@@ -2430,8 +1412,52 @@ function withdraw() {
     }
 
 
-    showMessage(
-        "درخواست برداشت شما برای بررسی ثبت می‌شود."
+    const amount =
+        prompt(
+            `مبلغ برداشت را وارد کنید:\nموجودی: ${formatNumber(state.wallet)} تومان`
+        );
+
+
+    if (!amount) {
+        return;
+    }
+
+
+    const value =
+        Number(amount);
+
+
+    if (
+        !Number.isFinite(value) ||
+        value <= 0
+    ) {
+
+        toast("مبلغ وارد شده صحیح نیست.");
+
+        return;
+
+    }
+
+
+    if (value > state.wallet) {
+
+        toast("موجودی کافی نیست.");
+
+        return;
+
+    }
+
+
+    state.wallet -= value;
+
+
+    saveState();
+
+    updateWallet();
+
+
+    toast(
+        "درخواست برداشت ثبت شد."
     );
 
 }
@@ -2441,168 +1467,258 @@ function withdraw() {
    PROFILE
    ========================================================= */
 
-function renderProfile() {
+function updateProfile() {
 
-    const history =
-        getReservations();
-
-
-    const purchased =
-        history.length;
+    setText(
+        "profilePurchasedAds",
+        formatNumber(state.purchasedAds.length)
+    );
 
 
     const members =
-        history.reduce(
-            function(total, item) {
-
-                return (
-                    total +
-                    Number(
-                        item.members || 0
-                    )
-                );
-
-            },
+        state.purchasedAds.reduce(
+            (total, ad) =>
+                total + Number(ad.members || 0),
             0
         );
 
 
-    const campaign =
-        history.filter(
-            function(item) {
-
-                return (
-                    item.status ===
-                    "فعال"
-                );
-
-            }
-        ).length;
+    setText(
+        "memberCount",
+        formatNumber(members)
+    );
 
 
-    const purchasedElement =
-        document.getElementById(
-            "profilePurchasedAds"
-        );
+    setText(
+        "campaignCount",
+        formatNumber(
+            state.ads.filter(
+                ad => ad.status === "active"
+            ).length
+        )
+    );
 
 
-    if (purchasedElement) {
-
-        purchasedElement.textContent =
-            formatNumber(purchased);
-
-    }
-
-
-    const memberElement =
-        document.getElementById(
-            "memberCount"
-        );
-
-
-    if (memberElement) {
-
-        memberElement.textContent =
-            formatNumber(members);
-
-    }
-
-
-    const campaignElement =
-        document.getElementById(
-            "campaignCount"
-        );
-
-
-    if (campaignElement) {
-
-        campaignElement.textContent =
-            formatNumber(campaign);
-
-    }
-
-
-    const linkCount =
-        document.getElementById(
-            "linkCount"
-        );
-
-
-    if (linkCount) {
-
-        linkCount.textContent =
-            formatNumber(history.length);
-
-    }
-
-}
-
-
-/* =========================================================
-   TELEGRAM LINK
-   ========================================================= */
-
-function openTelegramLink(url) {
-
-    if (!url) {
-        return;
-    }
-
-
-    if (
-        tg &&
-        typeof tg.openTelegramLink ===
-        "function"
-    ) {
-
-        tg.openTelegramLink(url);
-
-        return;
-
-    }
-
-
-    window.open(
-        url,
-        "_blank"
+    setText(
+        "profileAvatar",
+        state.profileSymbol
     );
 
 }
 
 
 /* =========================================================
-   CLOSE APP
+   PROFILE SYMBOL
    ========================================================= */
 
-function closeApp() {
+function selectProfileSymbol(button) {
 
-    if (
-        tg &&
-        typeof tg.close ===
-        "function"
-    ) {
+    document
+        .querySelectorAll(".profile-symbol")
+        .forEach(item => {
 
-        tg.close();
+            item.classList.remove("selected");
+
+        });
+
+
+    button.classList.add("selected");
+
+
+    state.profileSymbol =
+        button.dataset.symbol ||
+        button.textContent.trim();
+
+
+    setText(
+        "profileAvatar",
+        state.profileSymbol
+    );
+
+
+    setText(
+        "avatar",
+        state.profileSymbol
+    );
+
+
+    saveState();
+
+}
+
+
+/* =========================================================
+   ACHIEVEMENTS
+   ========================================================= */
+
+function selectAchievement(button) {
+
+    document
+        .querySelectorAll(".achievement-item")
+        .forEach(item => {
+
+            item.classList.remove("selected");
+
+        });
+
+
+    button.classList.add("selected");
+
+
+    state.selectedAchievement =
+        button.dataset.achievement;
+
+
+    toast(
+        `دستاورد «${button.querySelector("strong")?.textContent || ""}» انتخاب شد.`
+    );
+
+}
+
+
+/* =========================================================
+   TOURNAMENT LEVEL
+   ========================================================= */
+
+function setupTournamentLevels() {
+
+    const levels =
+        document.querySelectorAll(
+            ".level-item"
+        );
+
+
+    levels.forEach(level => {
+
+        level.addEventListener(
+            "click",
+            () => {
+
+                const value =
+                    Number(level.dataset.level);
+
+                state.activeLevel = value;
+
+
+                levels.forEach(item => {
+
+                    item.classList.toggle(
+                        "active",
+                        Number(item.dataset.level) <= value
+                    );
+
+                });
+
+            }
+        );
+
+    });
+
+}
+
+
+/* =========================================================
+   ADMIN
+   ========================================================= */
+
+function isAdmin() {
+
+    const userId =
+        tg?.initDataUnsafe?.user?.id;
+
+
+    /*
+       برای نسخه واقعی، این مقدار باید
+       از سرور بررسی شود.
+    */
+
+    const adminIds = [
+
+        /*
+           123456789
+        */
+
+    ];
+
+
+    return adminIds.includes(
+        Number(userId)
+    );
+
+}
+
+
+/* =========================================================
+   ADMIN PAGE
+   ========================================================= */
+
+function renderAdmin() {
+
+    if (!isAdmin()) {
+
+        toast(
+            "شما دسترسی ادمین ندارید."
+        );
+
+        openPage("homePage");
 
         return;
 
     }
 
 
-    window.history.back();
+    const active =
+        state.ads.filter(
+            ad => ad.status === "active"
+        ).length;
+
+
+    const pending =
+        state.purchasedAds.filter(
+            ad => ad.status === "pending"
+        ).length;
+
+
+    setText(
+        "adminActiveAds",
+        active
+    );
+
+
+    setText(
+        "adminPendingAds",
+        pending
+    );
+
+
+    setText(
+        "adminChannelsCount",
+        state.channels.length
+    );
+
+
+    setText(
+        "adminUsersCount",
+        1
+    );
+
+
+    renderAdminAds();
+
+    renderAdminChannels();
 
 }
 
 
 /* =========================================================
-   LINKS
+   ADMIN ADS
    ========================================================= */
 
-function renderLinks() {
+function renderAdminAds() {
 
     const container =
         document.getElementById(
-            "linksContainer"
+            "adminAdsList"
         );
 
 
@@ -2611,233 +1727,506 @@ function renderLinks() {
     }
 
 
-    const history =
-        getReservations();
+    container.innerHTML = "";
 
 
-    if (history.length === 0) {
+    state.purchasedAds.forEach(ad => {
 
-        container.innerHTML = `
+        const item =
+            document.createElement("div");
 
-            <div class="ad-empty">
+        item.className =
+            "admin-list-item";
 
-                <div>
-                    🔗
-                </div>
+
+        item.innerHTML = `
+
+            <div>
 
                 <strong>
-                    هنوز لینکی ندارید
+                    ${escapeHTML(ad.title)}
                 </strong>
 
                 <small>
-                    بعد از ثبت تبلیغ لینک‌ها نمایش داده می‌شوند.
+                    ${escapeHTML(ad.channel)}
+                    -
+                    ${formatNumber(ad.members)} ممبر
                 </small>
+
+            </div>
+
+            <div class="admin-actions">
+
+                <button
+                    type="button"
+                    class="admin-approve"
+                    onclick="approveAdminAdById(${ad.id})"
+                >
+                    تایید
+                </button>
+
+                <button
+                    type="button"
+                    class="admin-reject"
+                    onclick="rejectAdminAdById(${ad.id})"
+                >
+                    رد
+                </button>
 
             </div>
 
         `;
 
-        return;
 
+        container.appendChild(item);
+
+    });
+
+}
+
+
+/* =========================================================
+   APPROVE ADMIN AD
+   ========================================================= */
+
+function approveAdminAd(button) {
+
+    const item =
+        button.closest(
+            ".admin-list-item"
+        );
+
+
+    item?.remove();
+
+    toast("تبلیغ تایید شد.");
+
+}
+
+
+/* =========================================================
+   REJECT ADMIN AD
+   ========================================================= */
+
+function rejectAdminAd(button) {
+
+    const item =
+        button.closest(
+            ".admin-list-item"
+        );
+
+
+    item?.remove();
+
+    toast("تبلیغ رد شد.");
+
+}
+
+
+/* =========================================================
+   APPROVE BY ID
+   ========================================================= */
+
+function approveAdminAdById(id) {
+
+    const ad =
+        state.purchasedAds.find(
+            item => item.id === id
+        );
+
+
+    if (!ad) {
+        return;
+    }
+
+
+    ad.status = "approved";
+
+
+    saveState();
+
+    renderAdmin();
+
+    toast("تبلیغ تایید شد.");
+
+}
+
+
+/* =========================================================
+   REJECT BY ID
+   ========================================================= */
+
+function rejectAdminAdById(id) {
+
+    const index =
+        state.purchasedAds.findIndex(
+            item => item.id === id
+        );
+
+
+    if (index === -1) {
+        return;
+    }
+
+
+    state.purchasedAds.splice(
+        index,
+        1
+    );
+
+
+    saveState();
+
+    renderAdmin();
+
+    toast("تبلیغ رد شد.");
+
+}
+
+
+/* =========================================================
+   ADMIN CHANNEL
+   ========================================================= */
+
+function renderAdminChannels() {
+
+    const container =
+        document.getElementById(
+            "adminChannelsList"
+        );
+
+
+    if (!container) {
+        return;
     }
 
 
     container.innerHTML = "";
 
 
-    history.forEach(function(item) {
+    state.channels.forEach(channel => {
 
-        const box =
+        const item =
             document.createElement("div");
 
+        item.className =
+            "admin-list-item";
 
-        box.className =
-            "ad-history-card";
 
+        item.innerHTML = `
 
-        box.innerHTML = `
+            <div>
 
-            <div class="ad-history-top">
+                <strong>
+                    ${escapeHTML(channel.name)}
+                </strong>
 
-                <div>
-
-                    <strong>
-                        ${escapeHtml(item.title)}
-                    </strong>
-
-                    <small>
-                        ${escapeHtml(item.banner)}
-                    </small>
-
-                </div>
-
-                <span>
-                    ${escapeHtml(item.status)}
-                </span>
+                <small>
+                    ${escapeHTML(channel.username)}
+                </small>
 
             </div>
+
+            <button
+                type="button"
+                class="admin-manage-button"
+                onclick="manageAdminChannel(this)"
+            >
+                مدیریت
+            </button>
 
         `;
 
 
-        container.appendChild(box);
+        container.appendChild(item);
 
     });
 
 }
 
 
+function manageAdminChannel(button) {
+
+    toast("مدیریت کانال در نسخه بعدی فعال می‌شود.");
+
+}
+
+
+function openAdminUsers() {
+
+    toast("بخش مدیریت کاربران در حال آماده‌سازی است.");
+
+}
+
+
+function openAdminReports() {
+
+    toast("بخش گزارش‌ها در حال آماده‌سازی است.");
+
+}
+
+
+function openAdminSettings() {
+
+    toast("تنظیمات سیستم در حال آماده‌سازی است.");
+
+}
+
+
 /* =========================================================
-   INITIALIZATION
+   STORAGE
    ========================================================= */
 
-function initializeApp() {
+function saveState() {
 
-    loadTelegramUser();
+    try {
 
-    renderAdDashboard();
+        localStorage.setItem(
+            "jg_app_state",
+            JSON.stringify({
 
-    renderWallet();
+                wallet:
+                    state.wallet,
 
-    renderProfile();
+                profileSymbol:
+                    state.profileSymbol,
 
-    renderLinks();
+                purchasedAds:
+                    state.purchasedAds,
 
-    renderDonerAds();
+                channels:
+                    state.channels
 
-
-    const pages =
-        document.querySelectorAll(
-            ".page"
+            })
         );
 
+    } catch (error) {
 
-    let activeFound = false;
+        console.warn(
+            "Storage error:",
+            error
+        );
+
+    }
+
+}
 
 
-    pages.forEach(function(page) {
+function loadState() {
+
+    try {
+
+        const saved =
+            localStorage.getItem(
+                "jg_app_state"
+            );
+
+
+        if (!saved) {
+            return;
+        }
+
+
+        const data =
+            JSON.parse(saved);
+
 
         if (
-            page.classList.contains(
-                "active"
-            )
+            typeof data.wallet === "number"
         ) {
 
-            activeFound = true;
+            state.wallet =
+                data.wallet;
 
         }
 
-    });
+
+        if (
+            typeof data.profileSymbol === "string"
+        ) {
+
+            state.profileSymbol =
+                data.profileSymbol;
+
+        }
 
 
-    if (!activeFound) {
+        if (
+            Array.isArray(data.purchasedAds)
+        ) {
+
+            state.purchasedAds =
+                data.purchasedAds;
+
+        }
+
+
+        if (
+            Array.isArray(data.channels)
+        ) {
+
+            state.channels =
+                data.channels;
+
+        }
+
+    } catch (error) {
+
+        console.warn(
+            "Could not load state:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+function toast(message) {
+
+    let element =
+        document.getElementById(
+            "jgToast"
+        );
+
+
+    if (!element) {
+
+        element =
+            document.createElement("div");
+
+        element.id =
+            "jgToast";
+
+        element.className =
+            "jg-toast";
+
+        document.body.appendChild(
+            element
+        );
+
+    }
+
+
+    element.textContent =
+        message;
+
+
+    element.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        window.jgToastTimer
+    );
+
+
+    window.jgToastTimer =
+        setTimeout(() => {
+
+            element.classList.remove(
+                "show"
+            );
+
+        }, 3000);
+
+}
+
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+
+function setText(id, value) {
+
+    const element =
+        document.getElementById(id);
+
+
+    if (element) {
+        element.textContent =
+            value ?? "";
+    }
+
+}
+
+
+function formatNumber(value) {
+
+    if (
+        value === null ||
+        value === undefined ||
+        value === ""
+    ) {
+        return "۰";
+    }
+
+
+    const number =
+        Number(value);
+
+
+    if (!Number.isFinite(number)) {
+        return "۰";
+    }
+
+
+    return number.toLocaleString(
+        "fa-IR"
+    );
+
+}
+
+
+function escapeHTML(value) {
+
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
+}
+
+
+/* =========================================================
+   INITIALIZE
+   ========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        loadState();
+
+        loadTelegramUser();
+
+        updateWallet();
+
+        updateProfile();
+
+        renderAdsDashboard();
+
+        renderChannels();
+
+        setupTournamentLevels();
+
+        validateStep1();
+
+        validateReservationStep3();
+
+
+        /*
+           صفحه اولیه
+        */
 
         openPage("homePage");
 
     }
-
-
-    validateStep1();
-
-    validateReservationStep3();
-
-}
-
-
-/* =========================================================
-   DOM READY
-   ========================================================= */
-
-if (
-    document.readyState ===
-    "loading"
-) {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        initializeApp
-    );
-
-} else {
-
-    initializeApp();
-
-}
-
-
-/* =========================================================
-   ENTER
-   ========================================================= */
-
-document.addEventListener(
-    "keydown",
-    function(event) {
-
-        if (
-            event.key ===
-            "Enter"
-        ) {
-
-            const target =
-                event.target;
-
-
-            if (
-                target &&
-                target.tagName ===
-                "INPUT"
-            ) {
-
-                event.preventDefault();
-
-            }
-
-        }
-
-    }
 );
-
-
-/* =========================================================
-   PUBLIC API
-   ========================================================= */
-
-window.JG = {
-
-    openPage,
-
-    openReservation,
-
-    openOwnerAds,
-
-    openDonerAds,
-
-    openDonerDetail,
-
-    selectCategory,
-
-    selectChannelType,
-
-    selectMemberCount,
-
-    selectCustomMemberCount,
-
-    nextReservationStep,
-
-    submitReservation,
-
-    renderAdDashboard,
-
-    renderDonerAds,
-
-    renderWallet,
-
-    renderProfile,
-
-    getReservations,
-
-    getWalletBalance,
-
-    copyUniqueLink
-
-};

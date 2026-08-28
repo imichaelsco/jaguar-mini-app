@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta
@@ -9,16 +10,31 @@
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     >
 
+    <meta name="theme-color" content="#0b0f14">
+
     <title>JG</title>
+
+    <!-- Telegram Mini App -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <!-- Web Awesome - فقط یک نسخه -->
+    <script
+        type="module"
+        src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist/webawesome.js"
+    ></script>
 
     <link rel="stylesheet" href="style.css">
 
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
+
 
 <body>
 
+
+
+    
 <div class="app">
+
 
     <!-- =====================================================
          HEADER
@@ -28,7 +44,10 @@
 
         <div class="jg-user-box">
 
-            <div class="jg-user-avatar" id="avatar">
+            <div
+                class="jg-user-avatar"
+                id="avatar"
+            >
                 ک
             </div>
 
@@ -49,6 +68,7 @@
 
         <button
             class="jg-wallet-box"
+            type="button"
             onclick="openPage('walletPage')"
         >
 
@@ -64,6 +84,7 @@
         </button>
 
     </header>
+
 
 
     <!-- =====================================================
@@ -91,38 +112,38 @@
 
             <div class="jg-benefits">
 
-                <span>
-                    امن
-                </span>
+                <span>ایمن</span>
 
                 <i>•</i>
 
-                <span>
-                    سریع
-                </span>
+                <span>زود</span>
 
                 <i>•</i>
 
-                <span>
-                    شفاف
-                </span>
+                <span>قابل اعتماد</span>
 
             </div>
 
         </section>
 
 
-        <!-- Main advertising card -->
+
+        <!-- =================================================
+             MAIN ADS CARD
+             ================================================= -->
 
         <button
             class="jg-main-ad-card"
+            type="button"
             onclick="openPage('adsPage')"
         >
 
             <div class="jg-ad-glow"></div>
 
             <div class="jg-ad-icon">
-                📢
+
+                <wa-icon name="bullhorn"></wa-icon>
+
             </div>
 
             <div class="jg-ad-content">
@@ -140,7 +161,7 @@
                 </div>
 
                 <p>
-                    تبلیغ رزرو کنید یا در تبلیغات کانال‌ها شرکت کنید و درآمد کسب کنید.
+                    تبلیغ بخرید یا در تبلیغات کانال‌ها شرکت کنید و درآمد کسب کنید.
                 </p>
 
             </div>
@@ -152,13 +173,7 @@
         </button>
 
 
-        <!-- Quick access -->
-
         <div class="jg-section-title">
-
-            <span>
-                QUICK ACCESS
-            </span>
 
             <strong>
                 دسترسی سریع
@@ -167,15 +182,22 @@
         </div>
 
 
+
         <div class="jg-stats">
+
+
+            <!-- ADS -->
 
             <button
                 class="jg-stat-card"
+                type="button"
                 onclick="openPage('adsPage')"
             >
 
                 <div class="jg-stat-icon">
-                    📢
+
+                    <wa-icon name="bullhorn"></wa-icon>
+
                 </div>
 
                 <strong>
@@ -189,13 +211,19 @@
             </button>
 
 
+
+            <!-- WALLET -->
+
             <button
                 class="jg-stat-card"
+                type="button"
                 onclick="openPage('walletPage')"
             >
 
                 <div class="jg-stat-icon">
-                    💳
+
+                    <wa-icon name="wallet"></wa-icon>
+
                 </div>
 
                 <strong>
@@ -209,13 +237,19 @@
             </button>
 
 
+
+            <!-- PROFILE -->
+
             <button
                 class="jg-stat-card"
+                type="button"
                 onclick="openPage('profilePage')"
             >
 
                 <div class="jg-stat-icon">
-                    👤
+
+                    <wa-icon name="user"></wa-icon>
+
                 </div>
 
                 <strong>
@@ -231,6 +265,7 @@
         </div>
 
 
+
         <div class="jg-home-note">
 
             تمامی تراکنش‌ها و درآمدها در سیستم ثبت می‌شوند.
@@ -238,6 +273,7 @@
         </div>
 
     </main>
+
 
 
     <!-- =====================================================
@@ -260,11 +296,14 @@
             </h1>
 
             <p>
-                از این بخش می‌توانید تبلیغ رزرو کنید یا در تبلیغات کانال‌ها شرکت کنید.
+                تبلیغ بخرید یا در تبلیغات کانال‌ها شرکت کنید.
             </p>
 
         </div>
 
+
+
+        <!-- Dashboard -->
 
         <div class="ads-dashboard">
 
@@ -321,9 +360,8 @@
         </div>
 
 
-        <!-- =================================================
-             OWNER / DONER
-             ================================================= -->
+
+        <!-- AD ROLES -->
 
         <div class="ads-role-title">
 
@@ -338,17 +376,22 @@
         </div>
 
 
+
         <div class="ads-role-grid">
+
 
             <!-- OWNER -->
 
             <button
                 class="ads-role-card owner"
+                type="button"
                 onclick="openOwnerAds()"
             >
 
                 <div class="ads-role-icon">
-                    🛒
+
+                    <wa-icon name="cart-shopping"></wa-icon>
+
                 </div>
 
                 <div>
@@ -358,7 +401,7 @@
                     </strong>
 
                     <small>
-                        تبلیغ خودت را سفارش بده
+                        خرید و رزرو تبلیغ
                     </small>
 
                 </div>
@@ -370,15 +413,19 @@
             </button>
 
 
+
             <!-- DONER -->
 
             <button
                 class="ads-role-card doner"
+                type="button"
                 onclick="openDonerAds()"
             >
 
                 <div class="ads-role-icon">
-                    💰
+
+                    <wa-icon name="coins"></wa-icon>
+
                 </div>
 
                 <div>
@@ -402,30 +449,50 @@
         </div>
 
 
-        <!-- Owner -->
+
+        <!-- =================================================
+             OWNER SECTION
+             ================================================= -->
 
         <section
             id="ownerAdsSection"
             class="role-section"
         >
 
+            <div class="section-title">
+
+                <span>
+                    OWNER
+                </span>
+
+                <strong>
+                    خرید تبلیغ
+                </strong>
+
+            </div>
+
+
+
             <button
                 class="reserve-ad-button"
+                type="button"
                 onclick="openReservation()"
             >
 
                 <div class="reserve-ad-icon">
-                    +
+
+                    <wa-icon name="cart-shopping"></wa-icon>
+
                 </div>
 
                 <div>
 
                     <strong>
-                        رزرو تبلیغ جدید
+                        خرید و رزرو تبلیغ
                     </strong>
 
                     <small>
-                        تبلیغ خودت را برای کانال‌ها ثبت کن
+                        تبلیغ جدید خود را ثبت کنید
                     </small>
 
                 </div>
@@ -435,6 +502,7 @@
                 </span>
 
             </button>
+
 
 
             <div class="section-title">
@@ -449,13 +517,16 @@
 
             </div>
 
-            <div id="adHistory">
-            </div>
+
+            <div id="adHistory"></div>
 
         </section>
 
 
-        <!-- Doner -->
+
+        <!-- =================================================
+             DONER SECTION
+             ================================================= -->
 
         <section
             id="donerAdsSection"
@@ -465,7 +536,9 @@
             <div class="doner-intro">
 
                 <div class="doner-intro-icon">
-                    💰
+
+                    <wa-icon name="coins"></wa-icon>
+
                 </div>
 
                 <div>
@@ -485,6 +558,7 @@
             </div>
 
 
+
             <div class="section-title">
 
                 <span>
@@ -498,12 +572,13 @@
             </div>
 
 
-            <div id="donerAdsList">
-            </div>
+
+            <div id="donerAdsList"></div>
 
         </section>
 
     </main>
+
 
 
     <!-- =====================================================
@@ -517,7 +592,10 @@
 
         <div class="reservation-header">
 
-            <button onclick="openDonerAds()">
+            <button
+                type="button"
+                onclick="openDonerAds()"
+            >
                 →
             </button>
 
@@ -536,10 +614,10 @@
         </div>
 
 
-        <div id="donerDetail">
-        </div>
+        <div id="donerDetail"></div>
 
     </main>
+
 
 
     <!-- =====================================================
@@ -553,7 +631,10 @@
 
         <div class="reservation-header">
 
-            <button onclick="openPage('adsPage')">
+            <button
+                type="button"
+                onclick="openPage('adsPage')"
+            >
                 →
             </button>
 
@@ -572,6 +653,7 @@
         </div>
 
 
+
         <!-- Stations -->
 
         <div class="reservation-stations">
@@ -581,9 +663,7 @@
                 id="station1"
             >
 
-                <span>
-                    ۱
-                </span>
+                <span>۱</span>
 
                 <small>
                     نوع
@@ -591,18 +671,14 @@
 
             </div>
 
-
             <div class="station-line"></div>
-
 
             <div
                 class="reservation-station"
                 id="station2"
             >
 
-                <span>
-                    ۲
-                </span>
+                <span>۲</span>
 
                 <small>
                     کانال
@@ -610,18 +686,14 @@
 
             </div>
 
-
             <div class="station-line"></div>
-
 
             <div
                 class="reservation-station"
                 id="station3"
             >
 
-                <span>
-                    ۳
-                </span>
+                <span>۳</span>
 
                 <small>
                     تبلیغ
@@ -629,18 +701,14 @@
 
             </div>
 
-
             <div class="station-line"></div>
-
 
             <div
                 class="reservation-station"
                 id="station4"
             >
 
-                <span>
-                    ۴
-                </span>
+                <span>۴</span>
 
                 <small>
                     تایید
@@ -651,7 +719,10 @@
         </div>
 
 
-        <!-- Step 1 -->
+
+        <!-- =================================================
+             STEP 1
+             ================================================= -->
 
         <section
             id="reservationStep1"
@@ -665,70 +736,142 @@
                 </span>
 
                 <h2>
-                    نوع تبلیغ را انتخاب کنید
+                    دسته‌بندی کانال
                 </h2>
 
                 <p>
-                    اطلاعات اولیه کمپین را مشخص کنید.
+                    موضوع کانال تبلیغاتی خود را انتخاب کنید.
                 </p>
 
             </div>
 
 
+
             <div class="reservation-field">
 
                 <label>
-                    دسته‌بندی
+                    موضوع کانال
                 </label>
+
 
                 <div class="category-grid">
 
-                    <button
-                        data-category="سرگرمی"
-                        onclick="selectCategory(this)"
-                    >
-                        سرگرمی
-                    </button>
 
                     <button
-                        data-category="اخبار"
+                        type="button"
+                        data-category="دیلی"
                         onclick="selectCategory(this)"
                     >
-                        اخبار
+                        دیلی
                     </button>
 
-                    <button
-                        data-category="کریپتو"
-                        onclick="selectCategory(this)"
-                    >
-                        کریپتو
-                    </button>
 
                     <button
-                        data-category="کسب‌وکار"
+                        type="button"
+                        data-category="تکست"
                         onclick="selectCategory(this)"
                     >
-                        کسب‌وکار
+                        تکست
                     </button>
 
-                    <button
-                        data-category="آموزشی"
-                        onclick="selectCategory(this)"
-                    >
-                        آموزشی
-                    </button>
 
                     <button
-                        data-category="سایر"
+                        type="button"
+                        data-category="موزیک"
                         onclick="selectCategory(this)"
                     >
-                        سایر
+                        موزیک
                     </button>
+
+
+                    <button
+                        type="button"
+                        data-category="کیپاپ / سلبریتی"
+                        onclick="selectCategory(this)"
+                    >
+                        کیپاپ / سلبریتی
+                    </button>
+
+
+                    <button
+                        type="button"
+                        data-category="هوش مصنوعی و کاربردی"
+                        onclick="selectCategory(this)"
+                    >
+                        هوش مصنوعی و کاربردی
+                    </button>
+
+
+                    <button
+                        type="button"
+                        data-category="انیمه / فیلم / مانهوا"
+                        onclick="selectCategory(this)"
+                    >
+                        انیمه / فیلم / مانهوا
+                    </button>
+
+
+                    <button
+                        type="button"
+                        data-category="استیکر / گیف"
+                        onclick="selectCategory(this)"
+                    >
+                        استیکر / گیف
+                    </button>
+
+
+                    <button
+                        type="button"
+                        data-category="آنلاین شاپ"
+                        onclick="selectCategory(this)"
+                    >
+                        آنلاین شاپ
+                    </button>
+
+
+                    <button
+                        type="button"
+                        data-category="اطلاعات عمومی"
+                        onclick="selectCategory(this)"
+                    >
+                        اطلاعات عمومی
+                    </button>
+
+
+                    <button
+                        type="button"
+                        data-category="درسی و کنکوری"
+                        onclick="selectCategory(this)"
+                    >
+                        درسی و کنکوری
+                    </button>
+
+
+                    <button
+                        type="button"
+                        data-category="بازی و سرگرمی"
+                        onclick="selectCategory(this)"
+                    >
+                        بازی و سرگرمی
+                    </button>
+
+
+                    <button
+                        type="button"
+                        data-category="مراقبت و سلفکر"
+                        onclick="selectCategory(this)"
+                    >
+                        مراقبت و سلفکر
+                    </button>
+
 
                 </div>
 
             </div>
 
+
+
+            <!-- Channel Type -->
 
             <div class="reservation-field">
 
@@ -738,9 +881,11 @@
 
                 <div class="channel-type-grid">
 
+
                     <button
                         id="publicChannelType"
                         class="channel-type"
+                        type="button"
                         onclick="selectChannelType('public')"
                     >
 
@@ -753,15 +898,17 @@
                         </strong>
 
                         <small>
-                            کانال عمومی با لینک مستقیم
+                            کانال عمومی
                         </small>
 
                     </button>
 
 
+
                     <button
                         id="privateChannelType"
                         class="channel-type"
+                        type="button"
                         onclick="selectChannelType('private')"
                     >
 
@@ -774,7 +921,7 @@
                         </strong>
 
                         <small>
-                            کانال خصوصی با لینک دعوت
+                            کانال خصوصی
                         </small>
 
                     </button>
@@ -784,6 +931,9 @@
             </div>
 
 
+
+            <!-- Member Count -->
+
             <div class="reservation-field">
 
                 <label>
@@ -792,29 +942,54 @@
 
                 <div class="member-count-grid">
 
-                    <button onclick="selectMemberCount(100, this)">
+
+                    <button
+                        type="button"
+                        onclick="selectMemberCount(100, this)"
+                    >
                         ۱۰۰
                     </button>
 
-                    <button onclick="selectMemberCount(500, this)">
+
+                    <button
+                        type="button"
+                        onclick="selectMemberCount(500, this)"
+                    >
                         ۵۰۰
                     </button>
 
-                    <button onclick="selectMemberCount(1000, this)">
+
+                    <button
+                        type="button"
+                        onclick="selectMemberCount(1000, this)"
+                    >
                         ۱۰۰۰
                     </button>
 
-                    <button onclick="selectMemberCount(5000, this)">
+
+                    <button
+                        type="button"
+                        onclick="selectMemberCount(5000, this)"
+                    >
                         ۵۰۰۰
                     </button>
 
-                    <button onclick="selectMemberCount(10000, this)">
+
+                    <button
+                        type="button"
+                        onclick="selectMemberCount(10000, this)"
+                    >
                         ۱۰٬۰۰۰
                     </button>
 
-                    <button onclick="selectMemberCount(20000, this)">
+
+                    <button
+                        type="button"
+                        onclick="selectMemberCount(20000, this)"
+                    >
                         ۲۰٬۰۰۰
                     </button>
+
 
                 </div>
 
@@ -831,9 +1006,11 @@
             </div>
 
 
+
             <button
                 id="step1Continue"
                 class="reservation-continue disabled"
+                type="button"
                 disabled
                 onclick="nextReservationStep(2)"
             >
@@ -843,7 +1020,10 @@
         </section>
 
 
-        <!-- Step 2 -->
+
+        <!-- =================================================
+             STEP 2
+             ================================================= -->
 
         <section
             id="reservationStep2"
@@ -867,10 +1047,13 @@
             </div>
 
 
+
             <div class="registered-channels">
+
 
                 <button
                     class="registered-channel"
+                    type="button"
                     onclick="selectRegisteredChannel(this, '@ExampleChannel')"
                 >
 
@@ -897,8 +1080,10 @@
                 </button>
 
 
+
                 <button
                     class="registered-channel"
+                    type="button"
                     onclick="selectRegisteredChannel(this, '@JGChannel')"
                 >
 
@@ -924,11 +1109,14 @@
 
                 </button>
 
+
             </div>
+
 
 
             <button
                 class="add-channel-button"
+                type="button"
                 onclick="addNewChannel()"
             >
 
@@ -941,9 +1129,11 @@
             </button>
 
 
+
             <button
                 id="step2Continue"
                 class="reservation-continue disabled"
+                type="button"
                 disabled
                 onclick="nextReservationStep(3)"
             >
@@ -953,7 +1143,10 @@
         </section>
 
 
-        <!-- Step 3 -->
+
+        <!-- =================================================
+             STEP 3
+             ================================================= -->
 
         <section
             id="reservationStep3"
@@ -977,6 +1170,7 @@
             </div>
 
 
+
             <div class="reservation-field">
 
                 <label>
@@ -992,6 +1186,7 @@
                 >
 
             </div>
+
 
 
             <div class="reservation-field">
@@ -1011,9 +1206,11 @@
             </div>
 
 
+
             <button
                 id="step3Continue"
                 class="reservation-continue disabled"
+                type="button"
                 disabled
                 onclick="nextReservationStep(4)"
             >
@@ -1023,7 +1220,10 @@
         </section>
 
 
-        <!-- Step 4 -->
+
+        <!-- =================================================
+             STEP 4
+             ================================================= -->
 
         <section
             id="reservationStep4"
@@ -1045,6 +1245,7 @@
                 </p>
 
             </div>
+
 
 
             <div class="reservation-summary">
@@ -1120,10 +1321,7 @@
                         بنر
                     </span>
 
-                    <strong
-                        id="summaryBanner"
-                        class="summary-link"
-                    >
+                    <strong id="summaryBanner">
                         -
                     </strong>
 
@@ -1171,6 +1369,7 @@
             </div>
 
 
+
             <div class="reservation-warning">
 
                 <span>
@@ -1184,8 +1383,10 @@
             </div>
 
 
+
             <button
                 class="reservation-submit"
+                type="button"
                 onclick="submitReservation()"
             >
                 ثبت رزرو تبلیغ
@@ -1194,6 +1395,7 @@
         </section>
 
     </main>
+
 
 
     <!-- =====================================================
@@ -1222,6 +1424,7 @@
         </div>
 
 
+
         <div class="wallet-card">
 
             <small>
@@ -1241,11 +1444,15 @@
             </div>
 
 
-            <button onclick="withdraw()">
+            <button
+                type="button"
+                onclick="withdraw()"
+            >
                 درخواست برداشت
             </button>
 
         </div>
+
 
 
         <div class="wallet-accepted-box">
@@ -1272,6 +1479,7 @@
                 </strong>
 
             </div>
+
 
 
             <div class="wallet-transaction income">
@@ -1303,6 +1511,7 @@
             </div>
 
 
+
             <div class="wallet-transaction expense">
 
                 <div class="transaction-reason">
@@ -1330,6 +1539,7 @@
                 </strong>
 
             </div>
+
 
 
             <div class="wallet-transaction withdraw">
@@ -1365,6 +1575,7 @@
     </main>
 
 
+
     <!-- =====================================================
          PROFILE
          ===================================================== -->
@@ -1388,10 +1599,45 @@
             </h1>
 
             <p id="profileUsername">
-                حساب تلگرام
+                بدون یوزرنیم
             </p>
 
         </div>
+
+
+
+        <!-- =================================================
+             PROFILE BOX
+             ================================================= -->
+
+        <button
+            class="profile-open-card"
+            type="button"
+            onclick="openPage('profileDetailsPage')"
+        >
+
+            <div class="profile-open-icon">
+                <wa-icon name="user"></wa-icon>
+            </div>
+
+            <div>
+
+                <span>
+                    JG PROFILE
+                </span>
+
+                <strong>
+                    پروفایل
+                </strong>
+
+            </div>
+
+            <b>
+                ←
+            </b>
+
+        </button>
+
 
 
         <div class="profile-box">
@@ -1447,16 +1693,1194 @@
 
             </div>
 
+        </div>
 
-            <div class="profile-row">
+    </main>
+
+
+
+    <!-- =====================================================
+         PROFILE DETAILS
+         ===================================================== -->
+
+    <main
+        id="profileDetailsPage"
+        class="page"
+    >
+
+        <div class="reservation-header">
+
+            <button
+                type="button"
+                onclick="openPage('profilePage')"
+            >
+                →
+            </button>
+
+            <div>
 
                 <span>
-                    لینک‌ها
+                    JG PROFILE
                 </span>
 
-                <strong id="linkCount">
-                    0
-                </strong>
+                <h1>
+                    پروفایل
+                </h1>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SYMBOL SELECTOR
+             ================================================= -->
+
+        <section class="profile-symbol-section">
+
+            <div class="profile-section-heading">
+
+                <span>
+                    PROFILE SYMBOL
+                </span>
+
+                <h2>
+                    نماد پروفایل
+                </h2>
+
+                <p>
+                    یکی از نمادهای زیر را برای پروفایل خود انتخاب کنید.
+                </p>
+
+            </div>
+
+
+
+            <div class="profile-symbol-grid">
+
+
+                <button
+                    class="profile-symbol selected"
+                    type="button"
+                    data-symbol="★"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ★
+                </button>
+
+
+                <button
+                    class="profile-symbol"
+                    type="button"
+                    data-symbol="✦"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ✦
+                </button>
+
+
+                <button
+                    class="profile-symbol"
+                    type="button"
+                    data-symbol="✧"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ✧
+                </button>
+
+
+                <button
+                    class="profile-symbol"
+                    type="button"
+                    data-symbol="◆"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ◆
+                </button>
+
+
+                <button
+                    class="profile-symbol"
+                    type="button"
+                    data-symbol="◇"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ◇
+                </button>
+
+
+                <button
+                    class="profile-symbol"
+                    type="button"
+                    data-symbol="♛"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ♛
+                </button>
+
+
+                <button
+                    class="profile-symbol"
+                    type="button"
+                    data-symbol="♜"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ♜
+                </button>
+
+
+                <button
+                    class="profile-symbol"
+                    type="button"
+                    data-symbol="♞"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ♞
+                </button>
+
+
+                <button
+                    class="profile-symbol"
+                    type="button"
+                    data-symbol="⚡"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ⚡
+                </button>
+
+
+                <button
+                    class="profile-symbol"
+                    type="button"
+                    data-symbol="∞"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ∞
+                </button>
+
+
+                <button
+                    class="profile-symbol"
+                    type="button"
+                    data-symbol="☯"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ☯
+                </button>
+
+
+                <button
+                    class="profile-symbol"
+                    type="button"
+                    data-symbol="☼"
+                    onclick="selectProfileSymbol(this)"
+                >
+                    ☼
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PROFILE ACHIEVEMENTS
+             ================================================= -->
+
+        <section class="profile-achievements-section">
+
+            <div class="profile-section-heading">
+
+                <span>
+                    ACHIEVEMENTS
+                </span>
+
+                <h2>
+                    دستاوردها
+                </h2>
+
+                <p>
+                    با انجام هر مورد، نشان آن برای شما فعال می‌شود.
+                </p>
+
+            </div>
+
+
+
+            <!-- MEMBER ACHIEVEMENTS -->
+
+            <div class="achievement-box">
+
+                <div class="achievement-box-title">
+                    ممبر
+                </div>
+
+                <div class="achievement-grid three">
+
+
+                    <button
+                        class="achievement-item"
+                        type="button"
+                        data-achievement="500-members"
+                        onclick="selectAchievement(this)"
+                    >
+
+                        <span class="achievement-symbol">
+                            ★
+                        </span>
+
+                        <strong>
+                            ۵۰۰ ممبر
+                        </strong>
+
+                        <small>
+                            انجام نشده
+                        </small>
+
+                    </button>
+
+
+                    <button
+                        class="achievement-item"
+                        type="button"
+                        data-achievement="1000-members"
+                        onclick="selectAchievement(this)"
+                    >
+
+                        <span class="achievement-symbol">
+                            ★
+                        </span>
+
+                        <strong>
+                            ۱۰۰۰ ممبر
+                        </strong>
+
+                        <small>
+                            انجام نشده
+                        </small>
+
+                    </button>
+
+
+                    <button
+                        class="achievement-item"
+                        type="button"
+                        data-achievement="5000-members"
+                        onclick="selectAchievement(this)"
+                    >
+
+                        <span class="achievement-symbol">
+                            ★
+                        </span>
+
+                        <strong>
+                            ۵۰۰۰ ممبر
+                        </strong>
+
+                        <small>
+                            انجام نشده
+                        </small>
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TIME ACHIEVEMENTS -->
+
+            <div class="achievement-box">
+
+                <div class="achievement-box-title">
+                    مدت فعالیت
+                </div>
+
+                <div class="achievement-grid three">
+
+
+                    <button
+                        class="achievement-item"
+                        type="button"
+                        data-achievement="one-week"
+                        onclick="selectAchievement(this)"
+                    >
+
+                        <span class="achievement-symbol">
+                            ◈
+                        </span>
+
+                        <strong>
+                            یک هفته
+                        </strong>
+
+                        <small>
+                            انجام نشده
+                        </small>
+
+                    </button>
+
+
+                    <button
+                        class="achievement-item"
+                        type="button"
+                        data-achievement="one-month"
+                        onclick="selectAchievement(this)"
+                    >
+
+                        <span class="achievement-symbol">
+                            ◈
+                        </span>
+
+                        <strong>
+                            یک ماه
+                        </strong>
+
+                        <small>
+                            انجام نشده
+                        </small>
+
+                    </button>
+
+
+                    <button
+                        class="achievement-item"
+                        type="button"
+                        data-achievement="one-year"
+                        onclick="selectAchievement(this)"
+                    >
+
+                        <span class="achievement-symbol">
+                            ◈
+                        </span>
+
+                        <strong>
+                            یک سال
+                        </strong>
+
+                        <small>
+                            انجام نشده
+                        </small>
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TOURNAMENT -->
+
+            <button
+                class="tournament-box"
+                type="button"
+                onclick="openPage('tournamentPage')"
+            >
+
+                <div class="tournament-icon">
+                    🏆
+                </div>
+
+                <div>
+
+                    <span>
+                        TOURNAMENT
+                    </span>
+
+                    <strong>
+                        تورنمنت
+                    </strong>
+
+                    <small>
+                        رتبه خود را در بین کاربران ببینید.
+                    </small>
+
+                </div>
+
+                <b>
+                    ←
+                </b>
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         TOURNAMENT PAGE
+         ===================================================== -->
+
+    <main
+        id="tournamentPage"
+        class="page"
+    >
+
+        <div class="reservation-header">
+
+            <button
+                type="button"
+                onclick="openPage('profileDetailsPage')"
+            >
+                →
+            </button>
+
+            <div>
+
+                <span>
+                    TOURNAMENT
+                </span>
+
+                <h1>
+                    تورنمنت
+                </h1>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             LEVEL BAR
+             ================================================= -->
+
+        <section class="tournament-level-section">
+
+            <div class="profile-section-heading">
+
+                <span>
+                    LEVEL SYSTEM
+                </span>
+
+                <h2>
+                    سطح‌بندی
+                </h2>
+
+            </div>
+
+
+
+            <div class="level-bar">
+
+
+                <div
+                    class="level-item active"
+                    data-level="1"
+                >
+
+                    <span>
+                        ۱
+                    </span>
+
+                    <strong>
+                        مربی
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="level-line"
+                ></div>
+
+
+                <div
+                    class="level-item"
+                    data-level="2"
+                >
+
+                    <span>
+                        ۲
+                    </span>
+
+                    <strong>
+                        استادیار
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="level-line"
+                ></div>
+
+
+                <div
+                    class="level-item"
+                    data-level="3"
+                >
+
+                    <span>
+                        ۳
+                    </span>
+
+                    <strong>
+                        دانش یار
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="level-line"
+                ></div>
+
+
+                <div
+                    class="level-item"
+                    data-level="4"
+                >
+
+                    <span>
+                        ۴
+                    </span>
+
+                    <strong>
+                        استاد
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="level-line"
+                ></div>
+
+
+                <div
+                    class="level-item"
+                    data-level="5"
+                >
+
+                    <span>
+                        ۵
+                    </span>
+
+                    <strong>
+                        استاد ممتاز
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             TOP MEMBERS
+             ================================================= -->
+
+        <section class="tournament-ranking-section">
+
+            <div class="profile-section-heading">
+
+                <span>
+                    TOP MEMBERS
+                </span>
+
+                <h2>
+                    بیشترین ممبر برای مجموعه
+                </h2>
+
+                <p>
+                    کاربرانی که بیشترین ممبر را برای مجموعه آورده‌اند.
+                </p>
+
+            </div>
+
+
+
+            <div
+                id="topMembersList"
+                class="top-members-list"
+            >
+
+
+                <!-- FIRST -->
+
+                <div class="top-member-item gold">
+
+                    <div class="member-rank">
+                        ۱
+                    </div>
+
+                    <div class="member-avatar">
+                        ک
+                    </div>
+
+                    <div class="member-info">
+
+                        <strong>
+                            کاربر اول
+                        </strong>
+
+                        <small>
+                            @username
+                        </small>
+
+                    </div>
+
+                    <div class="member-level">
+                        استاد ممتاز
+                    </div>
+
+                    <strong class="member-count">
+                        ۵٬۰۰۰
+                    </strong>
+
+                </div>
+
+
+
+                <!-- SECOND -->
+
+                <div class="top-member-item silver">
+
+                    <div class="member-rank">
+                        ۲
+                    </div>
+
+                    <div class="member-avatar">
+                        م
+                    </div>
+
+                    <div class="member-info">
+
+                        <strong>
+                            کاربر دوم
+                        </strong>
+
+                        <small>
+                            @username
+                        </small>
+
+                    </div>
+
+                    <div class="member-level">
+                        استاد
+                    </div>
+
+                    <strong class="member-count">
+                        ۳٬۵۰۰
+                    </strong>
+
+                </div>
+
+
+
+                <!-- THIRD -->
+
+                <div class="top-member-item bronze">
+
+                    <div class="member-rank">
+                        ۳
+                    </div>
+
+                    <div class="member-avatar">
+                        س
+                    </div>
+
+                    <div class="member-info">
+
+                        <strong>
+                            کاربر سوم
+                        </strong>
+
+                        <small>
+                            @username
+                        </small>
+
+                    </div>
+
+                    <div class="member-level">
+                        دانش یار
+                    </div>
+
+                    <strong class="member-count">
+                        ۲٬۴۰۰
+                    </strong>
+
+                </div>
+
+
+
+                <!-- FOURTH -->
+
+                <div class="top-member-item">
+
+                    <div class="member-rank">
+                        ۴
+                    </div>
+
+                    <div class="member-avatar">
+                        ع
+                    </div>
+
+                    <div class="member-info">
+
+                        <strong>
+                            کاربر چهارم
+                        </strong>
+
+                        <small>
+                            @username
+                        </small>
+
+                    </div>
+
+                    <div class="member-level">
+                        استادیار
+                    </div>
+
+                    <strong class="member-count">
+                        ۱٬۸۰۰
+                    </strong>
+
+                </div>
+
+
+
+                <!-- FIFTH -->
+
+                <div class="top-member-item">
+
+                    <div class="member-rank">
+                        ۵
+                    </div>
+
+                    <div class="member-avatar">
+                        ن
+                    </div>
+
+                    <div class="member-info">
+
+                        <strong>
+                            کاربر پنجم
+                        </strong>
+
+                        <small>
+                            @username
+                        </small>
+
+                    </div>
+
+                    <div class="member-level">
+                        مربی
+                    </div>
+
+                    <strong class="member-count">
+                        ۱٬۲۰۰
+                    </strong>
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <!-- VIEW ALL -->
+
+            <button
+                class="view-all-ranking-button"
+                type="button"
+                onclick="openPage('allRankingPage')"
+            >
+
+                <span>
+                    مشاهده کل
+                </span>
+
+                <b>
+                    ←
+                </b>
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         ALL RANKING PAGE
+         ===================================================== -->
+
+    <main
+        id="allRankingPage"
+        class="page"
+    >
+
+        <div class="reservation-header">
+
+            <button
+                type="button"
+                onclick="openPage('tournamentPage')"
+            >
+                →
+            </button>
+
+            <div>
+
+                <span>
+                    FULL RANKING
+                </span>
+
+                <h1>
+                    رتبه‌بندی کامل
+                </h1>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LEVEL BAR -->
+
+        <section class="ranking-level-header">
+
+            <div class="level-header-title">
+                سطح کاربران
+            </div>
+
+            <div class="mini-level-bar">
+
+                <span class="mini-level active">
+                    مربی
+                </span>
+
+                <span class="mini-level">
+                    استادیار
+                </span>
+
+                <span class="mini-level">
+                    دانش یار
+                </span>
+
+                <span class="mini-level">
+                    استاد
+                </span>
+
+                <span class="mini-level">
+                    استاد ممتاز
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ALL USERS -->
+
+        <section class="all-ranking-section">
+
+            <div class="profile-section-heading">
+
+                <span>
+                    ALL USERS
+                </span>
+
+                <h2>
+                    همه کاربران
+                </h2>
+
+                <p>
+                    رتبه کاربران بر اساس تعداد ممبر جذب‌شده.
+                </p>
+
+            </div>
+
+
+
+            <div
+                id="allRankingList"
+                class="all-ranking-list"
+            >
+
+
+                <div class="ranking-user-row">
+
+                    <span class="ranking-number">
+                        ۱
+                    </span>
+
+                    <div class="ranking-avatar">
+                        ک
+                    </div>
+
+                    <div class="ranking-user-info">
+
+                        <strong>
+                            کاربر اول
+                        </strong>
+
+                        <small>
+                            @username
+                        </small>
+
+                    </div>
+
+                    <span class="ranking-user-level">
+                        استاد ممتاز
+                    </span>
+
+                    <strong class="ranking-members">
+                        ۵٬۰۰۰ ممبر
+                    </strong>
+
+                </div>
+
+
+                <div class="ranking-user-row">
+
+                    <span class="ranking-number">
+                        ۲
+                    </span>
+
+                    <div class="ranking-avatar">
+                        م
+                    </div>
+
+                    <div class="ranking-user-info">
+
+                        <strong>
+                            کاربر دوم
+                        </strong>
+
+                        <small>
+                            @username
+                        </small>
+
+                    </div>
+
+                    <span class="ranking-user-level">
+                        استاد
+                    </span>
+
+                    <strong class="ranking-members">
+                        ۳٬۵۰۰ ممبر
+                    </strong>
+
+                </div>
+
+
+                <div class="ranking-user-row">
+
+                    <span class="ranking-number">
+                        ۳
+                    </span>
+
+                    <div class="ranking-avatar">
+                        س
+                    </div>
+
+                    <div class="ranking-user-info">
+
+                        <strong>
+                            کاربر سوم
+                        </strong>
+
+                        <small>
+                            @username
+                        </small>
+
+                    </div>
+
+                    <span class="ranking-user-level">
+                        دانش یار
+                    </span>
+
+                    <strong class="ranking-members">
+                        ۲٬۴۰۰ ممبر
+                    </strong>
+
+                </div>
+
+
+                <div class="ranking-user-row">
+
+                    <span class="ranking-number">
+                        ۴
+                    </span>
+
+                    <div class="ranking-avatar">
+                        ع
+                    </div>
+
+                    <div class="ranking-user-info">
+
+                        <strong>
+                            کاربر چهارم
+                        </strong>
+
+                        <small>
+                            @username
+                        </small>
+
+                    </div>
+
+                    <span class="ranking-user-level">
+                        استادیار
+                    </span>
+
+                    <strong class="ranking-members">
+                        ۱٬۸۰۰ ممبر
+                    </strong>
+
+                </div>
+
+
+                <div class="ranking-user-row">
+
+                    <span class="ranking-number">
+                        ۵
+                    </span>
+
+                    <div class="ranking-avatar">
+                        ن
+                    </div>
+
+                    <div class="ranking-user-info">
+
+                        <strong>
+                            کاربر پنجم
+                        </strong>
+
+                        <small>
+                            @username
+                        </small>
+
+                    </div>
+
+                    <span class="ranking-user-level">
+                        مربی
+                    </span>
+
+                    <strong class="ranking-members">
+                        ۱٬۲۰۰ ممبر
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         CHANNELS PAGE
+         ===================================================== -->
+
+    <main
+        id="channelsPage"
+        class="page"
+    >
+
+        <div class="page-heading">
+
+            <span>
+                CHANNELS
+            </span>
+
+            <h1>
+                کانال‌ها
+            </h1>
+
+            <p>
+                کانال‌های ثبت‌شده خود را مدیریت کنید.
+            </p>
+
+        </div>
+
+
+
+        <button
+            class="add-channel-button"
+            type="button"
+            onclick="addNewChannel()"
+        >
+
+            افزودن کانال جدید
+
+            <span>
+                +
+            </span>
+
+        </button>
+
+
+
+        <div
+            id="channelsContainer"
+            class="channels-list"
+        >
+
+            <div class="channel-list-item">
+
+                <div class="registered-channel-avatar">
+                    E
+                </div>
+
+                <div>
+
+                    <strong>
+                        Example Channel
+                    </strong>
+
+                    <small>
+                        @ExampleChannel
+                    </small>
+
+                </div>
+
+                <b>
+                    پابلیک
+                </b>
+
+            </div>
+
+
+            <div class="channel-list-item">
+
+                <div class="registered-channel-avatar">
+                    J
+                </div>
+
+                <div>
+
+                    <strong>
+                        JG Channel
+                    </strong>
+
+                    <small>
+                        @JGChannel
+                    </small>
+
+                </div>
+
+                <b>
+                    پابلیک
+                </b>
 
             </div>
 
@@ -1465,36 +2889,259 @@
     </main>
 
 
+
     <!-- =====================================================
-         LINKS
+         ADMIN PAGE
          ===================================================== -->
 
     <main
-        id="linksPage"
-        class="page"
+        id="adminPage"
+        class="page admin-only-page"
+        style="display:none;"
     >
 
         <div class="page-heading">
 
             <span>
-                LINKS
+                ADMIN PANEL
             </span>
 
             <h1>
-                لینک‌های من
+                مدیریت ادمین
             </h1>
 
             <p>
-                لینک‌های اختصاصی تبلیغات.
+                این بخش فقط برای مدیران سیستم قابل مشاهده است.
             </p>
 
         </div>
 
 
-        <div id="linksContainer">
+
+        <!-- ADMIN ADS DASHBOARD -->
+
+        <div class="admin-dashboard">
+
+            <div class="admin-stat-card">
+
+                <span>
+                    تبلیغات فعال
+                </span>
+
+                <strong id="adminActiveAds">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <span>
+                    در انتظار بررسی
+                </span>
+
+                <strong id="adminPendingAds">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <span>
+                    کانال‌ها
+                </span>
+
+                <strong id="adminChannelsCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <span>
+                    کاربران
+                </span>
+
+                <strong id="adminUsersCount">
+                    0
+                </strong>
+
+            </div>
+
         </div>
 
+
+
+        <!-- AD CONTROL -->
+
+        <section class="admin-section">
+
+            <div class="admin-section-heading">
+
+                <span>
+                    ADS CONTROL
+                </span>
+
+                <h2>
+                    کنترل تبلیغات
+                </h2>
+
+            </div>
+
+
+
+            <div
+                id="adminAdsList"
+                class="admin-list"
+            >
+
+                <div class="admin-list-item">
+
+                    <div>
+
+                        <strong>
+                            تبلیغ جدید
+                        </strong>
+
+                        <small>
+                            در انتظار تایید ادمین
+                        </small>
+
+                    </div>
+
+                    <div class="admin-actions">
+
+                        <button
+                            type="button"
+                            class="admin-approve"
+                            onclick="approveAdminAd(this)"
+                        >
+                            تایید
+                        </button>
+
+                        <button
+                            type="button"
+                            class="admin-reject"
+                            onclick="rejectAdminAd(this)"
+                        >
+                            رد
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CHANNEL CONTROL -->
+
+        <section class="admin-section">
+
+            <div class="admin-section-heading">
+
+                <span>
+                    CHANNEL CONTROL
+                </span>
+
+                <h2>
+                    مدیریت کانال‌ها
+                </h2>
+
+            </div>
+
+
+
+            <div
+                id="adminChannelsList"
+                class="admin-list"
+            >
+
+                <div class="admin-list-item">
+
+                    <div>
+
+                        <strong>
+                            JG Channel
+                        </strong>
+
+                        <small>
+                            @JGChannel
+                        </small>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="admin-manage-button"
+                        onclick="manageAdminChannel(this)"
+                    >
+                        مدیریت
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- USER CONTROL -->
+
+        <section class="admin-section">
+
+            <div class="admin-section-heading">
+
+                <span>
+                    USERS
+                </span>
+
+                <h2>
+                    مدیریت کاربران
+                </h2>
+
+            </div>
+
+
+
+            <div class="admin-user-controls">
+
+                <button
+                    type="button"
+                    onclick="openAdminUsers()"
+                >
+                    مدیریت کاربران
+                </button>
+
+                <button
+                    type="button"
+                    onclick="openAdminReports()"
+                >
+                    گزارش‌ها
+                </button>
+
+                <button
+                    type="button"
+                    onclick="openAdminSettings()"
+                >
+                    تنظیمات سیستم
+                </button>
+
+            </div>
+
+        </section>
+
     </main>
+
 
 
     <!-- =====================================================
@@ -1503,14 +3150,18 @@
 
     <nav class="bottom-nav">
 
+
+        <!-- HOME -->
+
         <button
             class="nav-item active"
+            type="button"
             data-page="homePage"
             onclick="openPage('homePage')"
         >
 
             <span>
-                ⌂
+                <wa-icon name="house"></wa-icon>
             </span>
 
             خانه
@@ -1518,14 +3169,18 @@
         </button>
 
 
+
+        <!-- ADS -->
+
         <button
             class="nav-item"
+            type="button"
             data-page="adsPage"
             onclick="openPage('adsPage')"
         >
 
             <span>
-                📢
+                <wa-icon name="bullhorn"></wa-icon>
             </span>
 
             تبلیغات
@@ -1533,14 +3188,18 @@
         </button>
 
 
+
+        <!-- WALLET -->
+
         <button
             class="nav-item"
+            type="button"
             data-page="walletPage"
             onclick="openPage('walletPage')"
         >
 
             <span>
-                💳
+                <wa-icon name="wallet"></wa-icon>
             </span>
 
             کیف پول
@@ -1548,29 +3207,37 @@
         </button>
 
 
+
+        <!-- CHANNELS -->
+
         <button
             class="nav-item"
-            data-page="linksPage"
-            onclick="openPage('linksPage')"
+            type="button"
+            data-page="channelsPage"
+            onclick="openPage('channelsPage')"
         >
 
             <span>
-                🔗
+                <wa-icon name="list"></wa-icon>
             </span>
 
-            لینک‌ها
+            کانال‌ها
 
         </button>
 
 
+
+        <!-- PROFILE -->
+
         <button
             class="nav-item"
+            type="button"
             data-page="profilePage"
             onclick="openPage('profilePage')"
         >
 
             <span>
-                👤
+                <wa-icon name="user"></wa-icon>
             </span>
 
             پروفایل
@@ -1582,7 +3249,9 @@
 </div>
 
 
+
 <script src="app.js"></script>
 
 </body>
+
 </html>

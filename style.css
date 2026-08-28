@@ -1,3 +1,132 @@
+/* =========================================================
+   JG - GLOBAL FONT
+   ========================================================= */
+
+:root {
+    --jg-font: "Vazirmatn", sans-serif;
+}
+
+
+/* =========================================================
+   GLOBAL RESET
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+html {
+    margin: 0;
+    padding: 0;
+
+    font-family: var(--jg-font) !important;
+
+    direction: rtl;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: var(--jg-font) !important;
+
+    direction: rtl;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================================================
+   ALL ELEMENTS
+   ========================================================= */
+
+body,
+button,
+input,
+textarea,
+select,
+option,
+label,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+strong,
+b,
+small,
+div,
+a {
+    font-family: var(--jg-font) !important;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+button {
+    border: 0;
+
+    font-family: var(--jg-font) !important;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+input,
+textarea,
+select {
+    font-family: var(--jg-font) !important;
+
+    direction: rtl;
+}
+
+
+input::placeholder,
+textarea::placeholder {
+    font-family: var(--jg-font) !important;
+}
+
+
+/* =========================================================
+   NUMBERS
+   ========================================================= */
+
+.jg-number,
+.wallet-balance,
+#walletBalance,
+#topWalletBalance,
+#telegramId,
+#activeAdsCount,
+#purchasedAdsCount,
+#orderedMembersCount,
+#profilePurchasedAds,
+#memberCount,
+#campaignCount,
+#linkCount {
+    font-family: var(--jg-font) !important;
+}
+
+
+/* =========================================================
+   VARIABLES
+   ========================================================= */
+
 :root {
     --black: #080808;
     --black-2: #111111;
@@ -421,7 +550,7 @@ button:disabled {
 
 
 /* =========================================================
-   QUICK ACCESS
+   quCK ACCESS
    ========================================================= */
 
 .jg-stats {
@@ -2341,4 +2470,996 @@ button:disabled {
         bottom: 6px;
     }
 
+}
+/* =========================================================
+   JG - CHANNELS
+   جایگزین ظاهری بخش LINKS
+   ========================================================= */
+
+#linksContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.jg-channels-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.jg-channel-card {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px;
+
+    background: var(--black-2);
+    color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    text-align: right;
+
+    transition: var(--transition);
+}
+
+.jg-channel-card:hover {
+    background: var(--black-3);
+    border-color: var(--gray-3);
+}
+
+.jg-channel-avatar {
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--white);
+    color: var(--black);
+
+    border-radius: 11px;
+
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.jg-channel-info {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    min-width: 0;
+}
+
+.jg-channel-info strong {
+    font-size: 13px;
+}
+
+.jg-channel-info small {
+    color: var(--gray-5);
+
+    font-size: 10px;
+}
+
+.jg-channel-members {
+    color: var(--gray-5);
+
+    font-size: 10px;
+}
+
+.jg-channel-arrow {
+    color: var(--gray-5);
+
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   JG - ADMIN PAGE
+   فقط برای نمایش پنل ادمین
+   ========================================================= */
+
+.jg-admin-page {
+    padding-bottom: 35px;
+}
+
+.jg-admin-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.jg-admin-card {
+    width: 100%;
+
+    padding: 15px;
+
+    background: var(--black-2);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.jg-admin-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 13px;
+}
+
+.jg-admin-card-header strong {
+    font-size: 14px;
+}
+
+.jg-admin-card-header span {
+    color: var(--gray-5);
+
+    font-size: 10px;
+}
+
+.jg-admin-ad {
+    padding: 13px;
+
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    border-radius: 13px;
+
+    margin-bottom: 8px;
+}
+
+.jg-admin-ad:last-child {
+    margin-bottom: 0;
+}
+
+.jg-admin-ad-top {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.jg-admin-ad-info {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.jg-admin-ad-info strong {
+    font-size: 13px;
+}
+
+.jg-admin-ad-info small {
+    color: var(--gray-5);
+
+    font-size: 10px;
+}
+
+.jg-admin-status {
+    padding: 4px 7px;
+
+    border-radius: 7px;
+
+    font-size: 9px;
+}
+
+.jg-admin-status.pending {
+    background: rgba(168,85,247,.12);
+    color: var(--purple);
+
+    border: 1px solid rgba(168,85,247,.25);
+}
+
+.jg-admin-status.approved {
+    background: rgba(34,197,94,.12);
+    color: var(--green);
+
+    border: 1px solid rgba(34,197,94,.25);
+}
+
+.jg-admin-status.rejected {
+    background: rgba(239,68,68,.12);
+    color: var(--red);
+
+    border: 1px solid rgba(239,68,68,.25);
+}
+
+.jg-admin-actions {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 7px;
+
+    margin-top: 11px;
+}
+
+.jg-admin-actions button {
+    height: 40px;
+
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.jg-admin-approve {
+    background: var(--green);
+    color: #000;
+}
+
+.jg-admin-reject {
+    background: rgba(239,68,68,.12);
+    color: var(--red);
+
+    border: 1px solid rgba(239,68,68,.3) !important;
+}
+
+
+/* =========================================================
+   JG - PROFILE BUTTON
+   ========================================================= */
+
+.jg-profile-open {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    margin-bottom: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #777777,
+            #3f3f3f
+        );
+
+    color: #eeeeee;
+
+    border: 1px solid #8a8a8a;
+    border-radius: 16px;
+
+    text-align: right;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.25);
+}
+
+.jg-profile-open-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: #c6a968;
+    color: #222;
+
+    border-radius: 11px;
+
+    font-size: 19px;
+}
+
+.jg-profile-open-content {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.jg-profile-open-content strong {
+    font-size: 15px;
+}
+
+.jg-profile-open-content small {
+    color: #d0d0d0;
+
+    font-size: 10px;
+}
+
+.jg-profile-open-arrow {
+    color: #d8d8d8;
+
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   JG - PROFILE CUSTOMIZATION PAGE
+   ========================================================= */
+
+.jg-profile-custom-page {
+    background: var(--black);
+}
+
+.jg-profile-custom-header {
+    padding: 18px 0 20px;
+}
+
+.jg-profile-custom-header span {
+    color: #8b8b8b;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.jg-profile-custom-header h1 {
+    margin-top: 6px;
+
+    color: #d2d2d2;
+
+    font-size: 25px;
+}
+
+
+/* =========================================================
+   PROFILE PREVIEW
+   ========================================================= */
+
+.jg-profile-preview {
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #626262,
+            #3b3b3b
+        );
+
+    border: 1px solid #8a8a8a;
+
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+.jg-profile-preview-avatar {
+    width: 66px;
+    height: 66px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 10px;
+
+    background: #737373;
+
+    border: 2px solid #fff;
+
+    color: #080808;
+
+    border-radius: 50%;
+
+    font-size: 25px;
+}
+
+.jg-profile-preview strong {
+    display: block;
+
+    color: #dedede;
+
+    font-size: 16px;
+}
+
+.jg-profile-preview small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #bdbdbd;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   PROFILE SYMBOLS
+   ========================================================= */
+
+.jg-profile-section {
+    margin-top: 18px;
+}
+
+.jg-profile-section-title {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+}
+
+.jg-profile-section-title strong {
+    color: #d6d6d6;
+
+    font-size: 14px;
+}
+
+.jg-profile-section-title span {
+    color: #777;
+
+    font-size: 10px;
+}
+
+.jg-profile-symbol-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 9px;
+}
+
+.jg-profile-symbol {
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #3f3f3f;
+
+    color: #c6a968;
+
+    border: 1px solid #626262;
+
+    border-radius: 13px;
+
+    font-size: 23px;
+}
+
+.jg-profile-symbol.selected {
+    background: #c6a968;
+
+    color: #222;
+
+    border-color: #e0c47d;
+
+    box-shadow:
+        0 0 0 2px rgba(198,169,104,.18);
+}
+
+
+/* =========================================================
+   PROFILE ACHIEVEMENTS
+   ========================================================= */
+
+.jg-achievement-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+}
+
+.jg-achievement-item {
+    min-height: 82px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 9px;
+
+    background: #333333;
+
+    color: #858585;
+
+    border: 1px solid #4a4a4a;
+
+    border-radius: 13px;
+
+    text-align: center;
+}
+
+.jg-achievement-item strong {
+    font-size: 11px;
+}
+
+.jg-achievement-item small {
+    font-size: 9px;
+}
+
+.jg-achievement-item.completed {
+    background:
+        rgba(198,169,104,.12);
+
+    color: #c6a968;
+
+    border-color: #9d854f;
+}
+
+.jg-achievement-item.completed strong {
+    color: #d5b96f;
+}
+
+
+/* =========================================================
+   TOURNAMENT
+   ========================================================= */
+
+.jg-tournament-box {
+    margin-top: 18px;
+
+    padding: 15px;
+
+    background: #353535;
+
+    border: 1px solid #555;
+
+    border-radius: 16px;
+}
+
+.jg-tournament-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 13px;
+}
+
+.jg-tournament-title strong {
+    color: #d0d0d0;
+
+    font-size: 14px;
+}
+
+.jg-tournament-title span {
+    color: #a89465;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   TOP MEMBERS
+   ========================================================= */
+
+.jg-top-members {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.jg-top-member {
+    min-height: 55px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 9px 10px;
+
+    background: #2c2c2c;
+
+    border: 1px solid #444;
+
+    border-radius: 11px;
+}
+
+.jg-top-rank {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.jg-top-member:nth-child(1) .jg-top-rank {
+    background: #c6a968;
+    color: #1d1d1d;
+
+    border: 1px solid #e1c87f;
+}
+
+.jg-top-member:nth-child(2) .jg-top-rank {
+    background: #bdbdbd;
+    color: #222;
+
+    border: 1px solid #e5e5e5;
+}
+
+.jg-top-member:nth-child(3) .jg-top-rank {
+    background: #9d765d;
+    color: #211914;
+
+    border: 1px solid #c69b7d;
+}
+
+.jg-top-member:nth-child(n+4) .jg-top-rank {
+    background: #555;
+    color: #ddd;
+
+    border: 1px solid #777;
+}
+
+.jg-top-member-info {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+}
+
+.jg-top-member-info strong {
+    color: #ddd;
+
+    font-size: 12px;
+}
+
+.jg-top-member-info small {
+    color: #858585;
+
+    font-size: 9px;
+}
+
+.jg-top-member-count {
+    color: #c6a968;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.jg-view-all-members {
+    width: 100%;
+
+    height: 43px;
+
+    margin-top: 9px;
+
+    background: transparent;
+
+    color: #c6a968;
+
+    border: 1px dashed #806d43;
+
+    border-radius: 10px;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   FULL MEMBERS PAGE
+   ========================================================= */
+
+.jg-full-members-page {
+    padding-bottom: 35px;
+}
+
+.jg-full-members-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.jg-full-member {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-height: 58px;
+
+    padding: 10px 11px;
+
+    background: #333;
+
+    border: 1px solid #484848;
+
+    border-radius: 12px;
+}
+
+.jg-full-member-rank {
+    width: 31px;
+    height: 31px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: #777;
+
+    color: #080808;
+
+    border: 1px solid white;
+
+    border-radius: 50%;
+
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.jg-full-member-info {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.jg-full-member-info strong {
+    color: #dedede;
+
+    font-size: 12px;
+}
+
+.jg-full-member-info small {
+    color: #8c8c8c;
+
+    font-size: 9px;
+}
+
+.jg-full-member-count {
+    color: #c6a968;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   LEVEL BAR
+   ========================================================= */
+
+.jg-level-bar {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 3px;
+
+    margin: 8px 0 20px;
+
+    padding: 8px 5px;
+
+    background: #3b3b3b;
+
+    border: 1px solid #626262;
+
+    border-radius: 14px;
+}
+
+.jg-level-bar::before {
+    content: "";
+
+    position: absolute;
+
+    right: 20px;
+    left: 20px;
+
+    top: 50%;
+
+    height: 2px;
+
+    background: #777;
+
+    transform: translateY(-50%);
+}
+
+.jg-level {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 5px;
+
+    min-width: 45px;
+}
+
+.jg-level-circle {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #777;
+
+    color: #111;
+
+    border: 2px solid white;
+
+    border-radius: 50%;
+
+    font-size: 8px;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+.jg-level.active .jg-level-circle {
+    background: #c6a968;
+
+    border-color: #f1d98e;
+
+    box-shadow:
+        0 0 0 3px rgba(198,169,104,.15);
+}
+
+.jg-level small {
+    color: #999;
+
+    font-size: 7px;
+
+    white-space: nowrap;
+}
+
+.jg-level.active small {
+    color: #c6a968;
+}
+
+
+/* =========================================================
+   MEMBER LEVEL BADGE
+   ========================================================= */
+
+.jg-member-level {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 58px;
+
+    height: 25px;
+
+    padding: 0 6px;
+
+    background: #777;
+
+    color: #080808;
+
+    border: 1px solid white;
+
+    border-radius: 20px;
+
+    font-size: 8px;
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   PROFILE MOBILE
+   ========================================================= */
+
+@media (max-width: 390px) {
+
+    .jg-profile-symbol-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .jg-profile-symbol {
+        height: 56px;
+
+        font-size: 20px;
+    }
+
+    .jg-achievement-grid {
+        gap: 6px;
+    }
+
+    .jg-achievement-item {
+        min-height: 76px;
+    }
+
+    .jg-level {
+        min-width: 40px;
+    }
+
+    .jg-level-circle {
+        width: 38px;
+        height: 38px;
+
+        font-size: 7px;
+    }
+
+    .jg-level small {
+        font-size: 6px;
+    }
+
+}
+
+/* =========================================================
+   FULL MINI APP BACKGROUND
+   ========================================================= */
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: #080808;
+}
+
+.app {
+    width: 100%;
+    max-width: 560px;
+    min-height: 100vh;
+
+    margin: 0 auto;
+    padding-bottom: 100px;
+
+    position: relative;
+    overflow: hidden;
+
+    /* فقط تصویر به عنوان بکگراند مینی اپ */
+    background-image: url("home-bg.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* هیچ بکگراند جداگانه‌ای روی صفحات نباشد */
+.page {
+    background: transparent !important;
+}
+
+/* صفحه اصلی هم شفاف باشد تا تصویر .app دیده شود */
+.jg-home-page {
+    background: transparent !important;
+}
+
+/* هدر هم تصویر زیرش دیده شود */
+.jg-home-header {
+    background: transparent !important;
 }
